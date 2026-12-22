@@ -79,7 +79,8 @@ body.over.scrolled .top{background:rgba(18,26,27,.9);backdrop-filter:blur(14px);
 .burger[aria-expanded=true] span:first-child{transform:translateY(3.5px) rotate(45deg)}
 .burger[aria-expanded=true] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
 .mnav{display:none}
-@media (max-width:1180px){
+@media (max-width:1180px){.right .langs,.right .btn{display:none}.bar nav ul{gap:22px}}
+@media (max-width:820px){
   .bar nav,.right .langs,.right .btn{display:none}
   .burger{display:block}
   .right{margin-left:auto}
@@ -499,3 +500,11 @@ html.js .hero-in>.hero-ctas{animation-delay:1.7s}
 .f-cols h4{letter-spacing:.24em;font-size:11px}
 .legal{font-size:12px}
 .logo .wm,.hero-h .wm,.f-logo .wm{color:var(--aqua)}
+
+
+.mnav .langs{display:flex}
+/* botão principal cheio na cor da marca */
+.btn-aqua{background:var(--aqua);border-color:var(--aqua);color:var(--noite);font-weight:500}
+.btn-aqua:hover{background:var(--areia);border-color:var(--areia);color:var(--noite)}
+body.p-list .btn-aqua{background:var(--noite);border-color:var(--noite);color:var(--aqua)}
+body.p-list .btn-aqua:hover{background:var(--noite3);color:var(--areia)}
