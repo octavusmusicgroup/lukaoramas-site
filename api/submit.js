@@ -128,6 +128,6 @@ module.exports = async (req, res) => {
     return res.status(200).json({ ok: true });
   } catch (e) {
     console.error(e.message);
-    return res.status(502).json({ ok: false });
+    return res.status(502).json({ ok: false, error: "send", detail: String(e.message).replace(/api-key[^ ]*/gi, "").slice(0, 220) });
   }
 };
