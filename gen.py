@@ -71,7 +71,7 @@ def social_row(cls="soc"):
 LOGO = open(ROOT / "assets/logo.svg").read().replace('<svg ', '<svg class="wm" ', 1)
 MONO = open(ROOT / "assets/mono.svg").read().replace('<svg ', '<svg class="mono" ', 1)
 
-NAV = [("index", "nav_home"), ("music", "nav_music"), ("about", "nav_about"), ("store", "nav_store"), ("contact", "nav_contact")]
+NAV = [("index", "nav_home"), ("music", "nav_music"), ("credits", "nav_credits"), ("sessions", "nav_sessions"), ("about", "nav_about"), ("store", "nav_store"), ("contact", "nav_contact")]
 
 def head(c, title, desc, og="og.jpg", cls=""):
     alts = "".join(f'<link rel="alternate" hreflang="{HTML_LANG[l]}" href="{SITE}{url_of(l, c.page)}">' for l in LANGS)
@@ -127,7 +127,7 @@ def footer(c):
 <div class="f-top"><a class="f-logo" href="{c.href("index")}" aria-label="Luka Oramas">{LOGO}</a><p class="f-sign" lang="es">{SIGN}</p></div>
 <div class="f-cols">
 <div><h4>{c.t("follow")}</h4>{social_row("soc soc-col")}</div>
-<div><h4>Menu</h4><ul>{nav}</ul></div>
+<div><h4>Menu</h4><ul>{nav}<li><a href="{c.href("list")}">{c.t("nav_list")}</a></li></ul></div>
 <div><h4>{c.t("nav_contact")}</h4><ul><li class="sel">{EMAIL}</li><li>Porto · Portugal</li><li><a href="{LINKS["omg"]}" target="_blank" rel="noopener">OMG · Octavus Music Group</a></li></ul></div>
 </div>
 <div class="legal"><span class="links"><a href="{c.href("privacy")}">{c.t("privacy")}</a><a href="{c.href("cookies")}">{c.t("cookies")}</a><a href="{c.href("terms")}">{c.t("terms")}</a><a href="{c.href("legal-notice")}">{c.t("legal")}</a><a href="{LIVRO}" target="_blank" rel="noopener">Livro de Reclamações</a><button type="button" class="linkbtn" data-cookie-open>{c.t("cookie_settings")}</button></span>
@@ -223,26 +223,29 @@ def discog(c, all_=False):
     return (f'<section class="discog"><div class="w">{section_head(c, c.t("as_artist"), c.t("discog_h"))}<div class="rels">{cards}</div>'
             f'<p class="more"><a class="btn" href="{LINKS["spotify"]}" target="_blank" rel="noopener">{icon("spotify")}{c.t("all_spotify")}</a></p></div></section>')
 
-def credits(c, full=False):
+def credits(c, full=False, head=True):
     cards = []
     for t, who, yr, im in CREDITS:
         if not im and not full:
             continue
         pic = img(c, im, f"{t} — {who}", sizes="240px", small=True, lazy=False).replace(" fetchpriority=high", " decoding=async") if im else f'<span class="noimg">{t}</span>'
         cards.append(f'<li class="cr"><div class="cover">{pic}</div><h3>{t}</h3><p>{who}{" · " + yr if yr else ""}</p><span class="role">{c.t("songwriter")}</span></li>')
-    return (f'<section class="credits" id="credits"><div class="w">{section_head(c, c.t("credits_label"), c.t("credits_h"), c.t("credits_p"))}</div>'
+    hd = f'<div class="w">{section_head(c, c.t("credits_label"), c.t("credits_h"), c.t("credits_p"))}</div>' if head else ""
+    return (f'<section class="credits{"" if head else " nohead"}" id="credits">{hd}'
             f'<div class="scroller" tabindex="0" aria-label="{c.t("credits_h")}"><ul class="crs">{"".join(cards)}</ul></div>'
             f'<div class="w cr-foot"><div class="gold"><span class="g-badge">{c.t("gold")}</span><p>{c.t("gold_p")}</p></div>'
             f'<div><p class="muted small">{c.t("alias")}</p><a class="btn" href="{LINKS["playlist"]}" target="_blank" rel="noopener">{icon("spotify")}{c.t("full_playlist")}</a></div></div></section>')
 
-def sessions(c, n=None):
+def sessions(c, n=None, head=True):
     items = SESSIONS[:n] if n else SESSIONS
     figs = "".join(f'<figure class="ss ss{i}">{img(c, im, f"{st}, {city}", sizes="(max-width:700px) 92vw, 33vw", small=True)}<figcaption><b>{st}</b><span>{city}{" · " + w if w else ""}</span></figcaption></figure>' for i, (im, st, city, w) in enumerate(items))
-    return f'<section class="sessions"><div class="w">{section_head(c, c.t("sessions_label"), c.t("sessions_h"), c.t("sessions_p"))}<div class="ssg">{figs}</div></div></section>'
+    hd = section_head(c, c.t("sessions_label"), c.t("sessions_h"), c.t("sessions_p")) if head else ""
+    return f'<section class="sessions{"" if head else " nohead"}"><div class="w">{hd}<div class="ssg">{figs}</div></div></section>'
 
-def hour_band(c):
-    return (f'<section class="hour" id="list"><div class="w hour-g"><div class="hour-t"><p class="big2222" aria-hidden="true">22:22</p>'
-            f'<h2>{c.t("hour_h")}</h2><h3>{c.t("nl_h")}</h3><p>{c.t("nl_p")}</p></div>{nl_form(c, "band")}</div></section>')
+def hour_band(c, h1=False):
+    ht = "h1" if h1 else "h2"
+    return (f'<section class="hour{" hour-page" if h1 else ""}" id="list"><div class="w hour-g"><div class="hour-t"><p class="big2222" aria-hidden="true">22:22</p>'
+            f'<{ht}>{c.t("hour_h")}</{ht}><h3>{c.t("nl_h")}</h3><p>{c.t("nl_p")}</p></div>{nl_form(c, "band")}</div></section>')
 
 def store_teaser(c):
     cards = "".join(f'<a class="prod" href="{c.href("store")}#{p["id"]}"><div class="pimg">{img(c, p["img"], p["name"], sizes="(max-width:700px) 46vw, 24vw", small=True)}</div><h3>{p["name"]}</h3><p>{p["price"]}</p></a>' for p in PRODUCTS)
@@ -259,12 +262,29 @@ def pintro(c, label, h1, lead="", bg=None):
     return f'<section class="pintro{" has-bg" if bg else ""}">{media}<div class="w"><p class="lbl">{label}</p><h1>{h1}</h1>' + (f'<p class="lead">{lead}</p>' if lead else "") + "</div></section>"
 
 # ---------------------------------------------------------------- páginas
+TILES = [("music", "nav_music", "tile_music", "rel-valeria"), ("credits", "nav_credits", "tile_credits", "cr-writings"), ("sessions", "nav_sessions", "tile_sessions", "ss-05"),
+         ("about", "nav_about", "tile_about", "ph-facade"), ("store", "nav_store", "tile_store", "mx-polo"), ("list", "nav_list", "tile_list", "ph-lamp")]
+def tiles(c):
+    t = "".join(f'<a class="tile t{i}" href="{c.href(p)}">{img(c, im, "", sizes="(max-width:700px) 92vw, 33vw", small=True)}<span class="tt"><b>{c.t(k)}</b><span>{c.t(d)}</span></span></a>' for i, (p, k, d, im) in enumerate(TILES))
+    return f'<section class="tiles"><div class="w">{section_head(c, c.t("explore"), "luka oramas")}<div class="tgrid">{t}</div></div></section>'
+
 def page_index(c):
-    return hero(c) + latest(c) + discog(c) + credits(c) + sessions(c, 6) + hour_band(c) + store_teaser(c) + contact_band(c)
+    return hero(c) + latest(c) + tiles(c)
 
 def page_music(c):
-    return (pintro(c, c.t("nav_music"), c.t("discog_h"), c.tr(S["sign_tr"]) or SIGN, "ph-rec2") + latest(c) + discog(c)
-            + credits(c, full=True) + sessions(c) + hour_band(c))
+    return pintro(c, c.t("nav_music"), c.t("discog_h"), c.tr(S["sign_tr"]) or SIGN, "ph-rec2") + latest(c) + discog(c) + next_band(c, "credits", "nav_credits", "tile_credits")
+
+def page_credits(c):
+    return pintro(c, c.t("credits_label"), c.t("credits_h"), c.t("credits_p")) + credits(c, full=True, head=False) + next_band(c, "sessions", "nav_sessions", "tile_sessions")
+
+def page_sessions(c):
+    return pintro(c, c.t("sessions_label"), c.t("sessions_h"), c.t("sessions_p")) + sessions(c, head=False) + next_band(c, "about", "nav_about", "tile_about")
+
+def page_list(c):
+    return hour_band(c, h1=True)
+
+def next_band(c, page, k, d):
+    return (f'<section class="nextp"><div class="w"><a href="{c.href(page)}"><span class="lbl">{c.t("explore")}</span><b>{c.t(k)}</b><span class="np-d">{c.t(d)}</span></a></div></section>')
 
 def page_about(c):
     paras = "".join(f"<p>{c.tr(p)}</p>" for p in S["about_p"])
@@ -274,7 +294,7 @@ def page_about(c):
             f'<div class="ab-t"><p class="sign" lang="es">{SIGN}</p>{paras}<ul class="facts">{facts}</ul>'
             f'<div class="omgbox">{MONO}<p>{c.t("omg_p")}</p><a class="btn btn-s" href="{LINKS["omg"]}" target="_blank" rel="noopener">{c.t("omg_cta")}</a></div></div></div></section>'
             + f'<section class="strip"><div class="w strip-g">' + "".join(f'<figure>{img(c, p, "Luka Oramas", sizes="(max-width:700px) 46vw, 24vw", small=True)}</figure>' for p in ["ph-stage", "ph-live", "ph-hat", "ph-mic"]) + "</div></section>"
-            + sessions(c, 6) + contact_band(c))
+            + contact_band(c))
 
 def page_store(c):
     cards = "".join(f'<article class="prod-l" id="{p["id"]}"><div class="pimg">{img(c, p["img"], p["name"], sizes="(max-width:700px) 92vw, 32vw")}</div>'
@@ -319,7 +339,7 @@ def page_legal(c, key):
 def page_404(c):
     return pintro(c, "404", c.t("nf_h"), c.t("nf_p")) + f'<section class="legalsec"><div class="w"><div class="ctas"><a class="btn btn-aqua" href="/">{c.t("back_home")}</a><a class="btn" href="/es">Español</a><a class="btn" href="/pt">Português</a></div></div></section>'
 
-PAGES = ["index", "music", "about", "store", "contact", "privacy", "cookies", "terms", "legal-notice"]
+PAGES = ["index", "music", "credits", "sessions", "list", "about", "store", "contact", "privacy", "cookies", "terms", "legal-notice"]
 
 def build():
     if OUT.exists():
@@ -328,6 +348,9 @@ def build():
     for lang in LANGS:
         pages = [("index", page_index, lambda c: "Luka Oramas — " + c.t("hero_kicker")),
                  ("music", page_music, lambda c: c.t("nav_music") + " · Luka Oramas"),
+                 ("credits", page_credits, lambda c: c.t("credits_h") + " · Luka Oramas"),
+                 ("sessions", page_sessions, lambda c: c.t("nav_sessions") + " · Luka Oramas"),
+                 ("list", page_list, lambda c: c.t("nav_list") + " · Luka Oramas"),
                  ("about", page_about, lambda c: c.t("nav_about") + " · Luka Oramas"),
                  ("store", page_store, lambda c: c.t("nav_store") + " Porto — Havana · Luka Oramas"),
                  ("contact", page_contact, lambda c: c.t("nav_contact") + " · Luka Oramas"),

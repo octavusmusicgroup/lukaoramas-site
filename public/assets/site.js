@@ -121,7 +121,7 @@ var omgLS={get:function(k){try{return localStorage.getItem(k)}catch(e){return nu
 
   /* newsletter 30 s */
   var nl=document.getElementById('nlmodal');
-  if(nl&&!/(contact|store)(\.html)?$/.test(location.pathname)){
+  if(nl&&!/(contact|store|list)(\.html)?$/.test(location.pathname)){
     var st=omgLS.get('lo_nl'),ok=!st||(st!=='sub'&&Date.now()-Number(st)>14*864e5);
     if(ok)setTimeout(function(){if(!document.querySelector('.modal:not([hidden])')&&!document.querySelector('#cookiebar:not([hidden])'))open(nl)},40000);
   }

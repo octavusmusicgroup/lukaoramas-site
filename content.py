@@ -152,6 +152,20 @@ S = {
  "desc": T("Luka Oramas: French-Cuban artist, songwriter and producer. Listen to VALÉRIA, see his songwriting credits and join the 22:22 list.", "Luka Oramas: artista, compositor y productor franco-cubano. Escucha VALÉRIA, conoce sus créditos de composición y entra en la lista de las 22:22.", "Luka Oramas: artista, compositor e produtor franco-cubano. Ouve VALÉRIA, conhece os créditos de composição e entra na lista das 22:22.", "Luka Oramas: artista, autore e produttore franco-cubano. Ascolta VALÉRIA, scopri i suoi crediti e entra nella lista delle 22:22.", "Luka Oramas : artiste, auteur-compositeur et producteur franco-cubain. Écoutez VALÉRIA, découvrez ses crédits et rejoignez la liste de 22:22."),
 }
 
+
+S.update({
+ "nav_credits": T("Credits", "Créditos", "Créditos", "Crediti", "Crédits"),
+ "nav_sessions": T("Sessions", "Sesiones", "Sessões", "Sessioni", "Sessions"),
+ "nav_list": T("22:22 list", "Lista 22:22", "Lista 22:22", "Lista 22:22", "Liste 22:22"),
+ "explore": T("Explore", "Explora", "Explora", "Esplora", "Explorer"),
+ "tile_music": T("VALÉRIA, MERENGUE, BUENA VISTA and what comes next.", "VALÉRIA, MERENGUE, BUENA VISTA y lo que viene.", "VALÉRIA, MERENGUE, BUENA VISTA e o que vem a seguir.", "VALÉRIA, MERENGUE, BUENA VISTA e quello che arriva.", "VALÉRIA, MERENGUE, BUENA VISTA et la suite."),
+ "tile_credits": T("Songs written for other voices.", "Canciones escritas para otras voces.", "Canções escritas para outras vozes.", "Canzoni scritte per altre voci.", "Des chansons écrites pour d’autres voix."),
+ "tile_sessions": T("Miami, Madrid, Lisbon, Porto.", "Miami, Madrid, Lisboa, Oporto.", "Miami, Madrid, Lisboa, Porto.", "Miami, Madrid, Lisbona, Porto.", "Miami, Madrid, Lisbonne, Porto."),
+ "tile_about": T("Havana in the blood. Porto at home.", "La Habana en la sangre. Oporto en casa.", "Havana no sangue. O Porto em casa.", "L’Avana nel sangue. Porto a casa.", "La Havane dans le sang. Porto à la maison."),
+ "tile_store": T("Porto — Havana, made to order.", "Porto — Havana, por encargo.", "Porto — Havana, por encomenda.", "Porto — Havana, su ordinazione.", "Porto — Havana, sur commande."),
+ "tile_list": T("New songs before anyone else.", "Canciones nuevas antes que nadie.", "Canções novas antes de toda a gente.", "Canzoni nuove prima di tutti.", "Les nouvelles chansons avant tout le monde."),
+})
+
 RELEASES = [
  {"slug": "valeria", "title": "VALÉRIA", "who": "Luka Oramas", "year": "2026", "img": "rel-valeria", "p": "valeria_p",
   "links": [("Spotify", "https://open.spotify.com/track/3gkLtWM65HrpSDmvWC9X1P"), ("YouTube", "https://youtu.be/Pv8SIjFgLe4")]},
@@ -186,6 +200,9 @@ SESSIONS = [
  ("ss-02", "OMG Studios", "Porto", ""),
  ("ss-09", "Panela Rec Latin", "Lisboa", "SYRO & Teni Teach"),
  ("ss-13", "PLAY Awards", "Lisboa", ""),
+ ("ss-06", "Panela Rec Latin Studios", "Miami", "Flay"),
+ ("ss-12", "Panela Rec Latin House", "Miami", "Lauana Prado & Veronica Schulz"),
+ ("ss-11", "Panela Rec Latin", "Lisboa", "Paulo Vintém"),
 ]
 
 PRODUCTS = [
