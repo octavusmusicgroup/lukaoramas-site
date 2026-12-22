@@ -205,7 +205,7 @@ def section_head(c, label, h, p="", tag="h2"):
     return f'<div class="shead"><p class="lbl">{label}</p><{tag}>{h}</{tag}>' + (f'<p class="lead">{p}</p>' if p else "") + "</div>"
 
 # ---------------------------------------------------------------- blocos
-HERO = [("ph-homehero", "ph-homehero", "52% 40%"), ("ph-autumn", "ph-autumn", "45% 30%"), ("ph-street", "ph-redstage", "50% 25%")]
+HERO = [("ph-homehero", "ph-homehero", "52% 40%"), ("ph-autumn", "ph-autumn", "45% 30%")]
 def hero(c):
     pics = "".join(f'<picture class="hpic{" on" if i == 0 else ""}" style="--mpos:{pos}">' + (f'<source media="(max-width:700px)" srcset="{c.a("img/" + m + ".webp")}">' if m != d else "") +
                    f'{img(c, d, "Luka Oramas" if i == 0 else "", lazy=i > 0)}</picture>' for i, (d, m, pos) in enumerate(HERO))
