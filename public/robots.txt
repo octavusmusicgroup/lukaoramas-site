@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.lukaoramas.com/sitemap.xml
