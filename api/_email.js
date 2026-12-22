@@ -11,7 +11,7 @@ const L = {
   valeria: "https://open.spotify.com/track/3gkLtWM65HrpSDmvWC9X1P",
   valeriaYT: "https://youtu.be/Pv8SIjFgLe4",
 };
-const C = { bg: "#121A1B", card: "#182324", band: "#203031", sand: "#F7F0E3", sand2: "#d9d2c4", mute: "#97a8a7", aqua: "#88CFD3", gold: "#DFB347", line: "#2c3d3e" };
+const C = { bg: "#121A1B", card: "#182324", band: "#203031", sand: "#F7F0E3", sand2: "#d9d2c4", mute: "#97a8a7", aqua: "#75ccd1", gold: "#DFB347", line: "#2c3d3e" };
 const SANS = "'Jost','Futura','Century Gothic','Helvetica Neue',Arial,sans-serif";
 const DISP = "'Tenor Sans','Optima','Candara',Georgia,serif";
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -46,10 +46,10 @@ const T = {
 };
 
 const btn = (label, url, solid = true) =>
-  `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="display:inline-table;margin:0 8px 10px 0"><tr><td bgcolor="${solid ? C.aqua : C.bg}" style="background:${solid ? C.aqua : "transparent"};border-radius:999px;${solid ? "" : `border:1px solid ${C.sand2};`}">
-  <a href="${url}" target="_blank" style="display:inline-block;padding:15px 26px;font-family:${SANS};font-size:15px;font-weight:500;color:${solid ? C.bg : C.sand};text-decoration:none;letter-spacing:.4px">${label}</a></td></tr></table>`;
+  `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="display:inline-table;margin:0 8px 10px 0"><tr><td bgcolor="${solid ? C.aqua : C.bg}" style="background:${solid ? C.aqua : "transparent"};${solid ? "" : `border:1px solid ${C.sand2};`}">
+  <a href="${url}" target="_blank" style="display:inline-block;padding:15px 26px;font-family:${SANS};font-size:13px;font-weight:500;color:${solid ? C.bg : C.sand};text-decoration:none;letter-spacing:2.5px">${label}</a></td></tr></table>`;
 const chip = (icon, label, url) =>
-  `<td style="padding:0 8px 10px 0"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="${C.sand}" style="background:${C.sand};border-radius:999px">
+  `<td style="padding:0 8px 10px 0"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="${C.sand}" style="background:${C.sand}">
   <a href="${url}" target="_blank" style="display:block;padding:11px 18px;font-family:${SANS};font-size:14px;font-weight:500;color:${C.bg};text-decoration:none;white-space:nowrap">
   <img src="${IMG}${icon}.png" width="16" height="16" alt="" style="vertical-align:-3px;margin-right:8px;border:0">${label}</a></td></tr></table></td>`;
 
