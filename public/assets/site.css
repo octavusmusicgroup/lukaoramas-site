@@ -552,3 +552,20 @@ body:not(.over) .pintro{padding-top:clamp(36px,5vw,64px)}
 .latest-g{gap:clamp(32px,5vw,72px)}
 .hero-in{padding-bottom:clamp(40px,7vh,80px)}
 .legaltext h2{margin-top:32px}
+/* alinhamentos finos */
+.cr p{min-height:3.2em}
+.cr h3{min-height:1.2em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt span{min-height:calc(2 * 1.55em + 11px);line-height:1.55}
+.ab-g{align-items:stretch}
+.ab-pic{position:relative;top:auto}
+.ab-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.ct-g{align-items:stretch}
+.ct-side{display:flex;flex-direction:column}
+.ct-side figure{flex:1;min-height:260px;position:relative}
+.ct-side figure img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 35%}
+.hour-g{align-items:start}
+.hour-t .big2222{margin-top:-.08em}
+@media (max-width:800px){.ab-pic img{height:auto;aspect-ratio:4/5}}
+.cr p{min-height:3.31em}
+@media (min-width:801px){.ab-pic img{position:absolute;inset:0}}
+@media (max-width:760px){.clock{padding-left:0;border-left:0}}
