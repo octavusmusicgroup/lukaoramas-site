@@ -48,10 +48,13 @@ const T = {
 const btn = (label, url, solid = true) =>
   `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="display:inline-table;margin:0 8px 10px 0"><tr><td bgcolor="${solid ? C.aqua : C.bg}" style="background:${solid ? C.aqua : "transparent"};${solid ? "" : `border:1px solid ${C.sand2};`}">
   <a href="${url}" target="_blank" style="display:inline-block;padding:15px 26px;font-family:${SANS};font-size:13px;font-weight:500;color:${solid ? C.bg : C.sand};text-decoration:none;letter-spacing:2.5px">${label}</a></td></tr></table>`;
-const chip = (icon, label, url) =>
-  `<td style="padding:0 8px 10px 0"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="${C.sand}" style="background:${C.sand}">
-  <a href="${url}" target="_blank" style="display:block;padding:11px 18px;font-family:${SANS};font-size:14px;font-weight:500;color:${C.bg};text-decoration:none;white-space:nowrap">
-  <img src="${IMG}${icon}.png" width="16" height="16" alt="" style="vertical-align:-3px;margin-right:8px;border:0">${label}</a></td></tr></table></td>`;
+// redes: só os logótipos, em quadrados Noite sobre o Aqua, com o nome pequeno por baixo
+const tile = (icon, label, url) =>
+  `<td align="left" valign="top" width="76" style="width:76px;padding:0 12px 0 0">
+  <a href="${url}" target="_blank" style="text-decoration:none;display:block">
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="${C.bg}" align="center" valign="middle" width="64" height="64" style="width:64px;height:64px;background:${C.bg}">
+  <img src="${IMG}${icon}-l.png" width="26" height="26" alt="${label}" style="display:block;margin:0 auto;border:0;width:26px;height:26px"></td></tr></table>
+  <div style="margin-top:10px;width:64px;text-align:center;font-family:${SANS};font-size:10.5px;letter-spacing:1.5px;color:${C.bg};text-transform:lowercase;white-space:nowrap">${label}</div></a></td>`;
 
 function shell({ lang, preheader, body }) {
   const t = T[lang] || T.en;
@@ -69,7 +72,7 @@ function shell({ lang, preheader, body }) {
   <div class="big" style="font-family:${DISP};font-size:96px;line-height:.9;color:${C.bg};margin:0 0 14px">22:22</div>
   <p style="margin:0 0 4px;font-family:${DISP};font-size:22px;color:${C.bg}">${t.follow}</p>
   <p style="margin:0 0 20px;font-family:${SANS};font-size:15px;line-height:1.5;color:${C.bg}">${t.followSub}</p>
-  <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>${chip("spotify", "Spotify", L.spotify)}${chip("youtube", "YouTube", L.youtube)}</tr><tr>${chip("instagram", "@lukaoramas", L.instagram)}${chip("apple", "Apple Music", L.apple)}</tr></table>
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>${tile("spotify", "Spotify", L.spotify)}${tile("youtube", "YouTube", L.youtube)}${tile("instagram", "Instagram", L.instagram)}${tile("apple", "Apple", L.apple)}</tr></table>
 </td></tr>
 <tr><td class="px" style="padding:28px 40px 6px;font-family:${DISP};font-size:17px;color:${C.aqua}">${SIGN}</td></tr>
 <tr><td class="px" style="padding:10px 40px 10px;font-family:${SANS};font-size:12.5px;line-height:1.6;color:${C.mute}">
