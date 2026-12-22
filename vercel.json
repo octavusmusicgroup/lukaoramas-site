@@ -4,23 +4,78 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/branding", "destination": "https://www.lkba.pt/", "permanent": true },
-    { "source": "/branding/:path*", "destination": "https://www.lkba.pt/", "permanent": true },
-    { "source": "/en", "destination": "/", "permanent": true },
-    { "source": "/en/:path*", "destination": "/:path*", "permanent": true },
-    { "source": "/shop", "destination": "/store", "permanent": true },
-    { "source": "/merch", "destination": "/store", "permanent": true },
-    { "source": "/credits", "destination": "/music", "permanent": true },
-    { "source": "/releases", "destination": "/music", "permanent": true },
-    { "source": "/privacy-policy", "destination": "/privacy", "permanent": true },
-    { "source": "/terms-and-conditions", "destination": "/terms", "permanent": true }
+    {
+      "source": "/branding",
+      "destination": "https://www.lkba.pt/",
+      "permanent": true
+    },
+    {
+      "source": "/branding/:path*",
+      "destination": "https://www.lkba.pt/",
+      "permanent": true
+    },
+    {
+      "source": "/en",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/:path*",
+      "destination": "/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/shop",
+      "destination": "/store",
+      "permanent": true
+    },
+    {
+      "source": "/merch",
+      "destination": "/store",
+      "permanent": true
+    },
+    {
+      "source": "/releases",
+      "destination": "/music",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/terms-and-conditions",
+      "destination": "/terms",
+      "permanent": true
+    }
   ],
   "headers": [
-    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] },
-    { "source": "/(.*)", "headers": [
-      { "key": "X-Content-Type-Options", "value": "nosniff" },
-      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-      { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
-    ] }
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    }
   ]
 }
