@@ -531,3 +531,24 @@ body.p-list .btn-aqua:hover{background:var(--noite3);color:var(--areia)}
 .soc-big.first small{color:rgba(18,26,27,.7)}
 .soc-big.first:hover{background:var(--areia)}
 @media (max-width:460px){.soc-grid{grid-template-columns:1fr}}
+/* alinhamento único (1240) e menos vazio */
+.bar{max-width:1240px}
+section{padding-block:clamp(56px,6.5vw,96px)}
+.shead{margin-bottom:clamp(28px,3vw,44px)}
+.lbl{margin-bottom:16px}
+.lead{margin-top:14px}
+.pintro{padding-top:calc(84px + clamp(36px,5vw,64px));padding-bottom:clamp(28px,3.5vw,48px)}
+body:not(.over) .pintro{padding-top:clamp(36px,5vw,64px)}
+.pintro.has-bg{min-height:56svh;padding-top:140px}
+.more{margin-top:32px}
+.cr-foot{margin-top:36px}
+.how{margin-top:56px;padding-top:36px}
+.sitef{padding-block:clamp(48px,5vw,72px) 28px}
+.f-top{padding-bottom:32px}
+.f-cols{padding-block:32px}
+.nextp a{padding-block:clamp(36px,4vw,56px)}
+.nohead,.store,.contact,.legalsec,.strip{padding-top:0}
+.tiles .shead{margin-bottom:24px}
+.latest-g{gap:clamp(32px,5vw,72px)}
+.hero-in{padding-bottom:clamp(40px,7vh,80px)}
+.legaltext h2{margin-top:32px}

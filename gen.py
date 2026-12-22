@@ -227,12 +227,13 @@ def latest(c):
             f'<div class="embed" data-embed="https://open.spotify.com/embed/track/3gkLtWM65HrpSDmvWC9X1P?utm_source=generator&theme=0"><button type="button" class="linkbtn" data-load-embed>{icon("spotify")} {c.t("listen")} · Spotify player</button></div>'
             f'</div></div></section>')
 
-def discog(c, all_=False):
+def discog(c, all_=False, head=True):
     items = RELEASES[1:] if not all_ else RELEASES
     cards = "".join(f'<article class="rel"><a class="cover" href="{r["links"][0][1]}" target="_blank" rel="noopener">{img(c, r["img"], r["title"] + " — " + r["who"], sizes="(max-width:700px) 92vw, 30vw", small=True)}</a>'
                     f'<h3>{r["title"]}</h3><p class="who">{r["who"]} · {r["year"]}</p><p>{c.t(r["p"])}</p>'
                     f'<p class="rl">' + " ".join(f'<a href="{u}" target="_blank" rel="noopener">{icon(n.lower())}{n}</a>' for n, u in r["links"]) + '</p></article>' for r in items)
-    return (f'<section class="discog"><div class="w">{section_head(c, c.t("as_artist"), c.t("discog_h"))}<div class="rels">{cards}</div>'
+    hd = section_head(c, c.t("as_artist"), c.t("discog_h")) if head else ""
+    return (f'<section class="discog"><div class="w">{hd}<div class="rels">{cards}</div>'
             f'<p class="more"><a class="btn" href="{LINKS["spotify"]}" target="_blank" rel="noopener">{icon("spotify")}{c.t("all_spotify")}</a></p></div></section>')
 
 def credits(c, full=False, head=True):
@@ -278,13 +279,13 @@ TILES = [("music", "nav_music", "tile_music", "rel-valeria"), ("credits", "nav_c
          ("about", "nav_about", "tile_about", "ph-facade"), ("store", "nav_store", "tile_store", "mx-polo"), ("list", "nav_list", "tile_list", "ph-lamp")]
 def tiles(c):
     t = "".join(f'<a class="tile t{i}" href="{c.href(p)}">{img(c, im, "", sizes="(max-width:700px) 92vw, 33vw", small=True)}<span class="tt"><b>{c.t(k)}</b><span>{c.t(d)}</span></span></a>' for i, (p, k, d, im) in enumerate(TILES))
-    return f'<section class="tiles"><div class="w">{section_head(c, c.t("explore"), "luka oramas")}<div class="tgrid">{t}</div></div></section>'
+    return f'<section class="tiles"><div class="w"><p class="lbl">{c.t("explore")}</p><div class="tgrid">{t}</div></div></section>'
 
 def page_index(c):
     return hero(c) + latest(c) + tiles(c)
 
 def page_music(c):
-    return pintro(c, c.t("nav_music"), c.t("discog_h"), c.tr(S["sign_tr"]) or SIGN, "ph-rec2") + latest(c) + discog(c) + next_band(c, "credits", "nav_credits", "tile_credits")
+    return pintro(c, c.t("nav_music"), c.t("discog_h"), c.tr(S["sign_tr"]) or SIGN, "ph-rec2") + latest(c) + discog(c, head=False) + next_band(c, "credits", "nav_credits", "tile_credits")
 
 def page_credits(c):
     return pintro(c, c.t("credits_label"), c.t("credits_h"), c.t("credits_p")) + credits(c, full=True, head=False) + next_band(c, "sessions", "nav_sessions", "tile_sessions")
