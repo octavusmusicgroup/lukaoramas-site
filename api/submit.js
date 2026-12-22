@@ -4,12 +4,13 @@
 //   BREVO_LIST_ID   (opcional)     número da lista "Lista 22:22" na Brevo
 //   NOTIFY_EMAIL    (opcional)     para onde vão os pedidos      (por defeito contact@lukaoramas.com)
 //   SENDER_EMAIL    (opcional)     remetente verificado na Brevo (por defeito contact@lukaoramas.com)
-const { welcomeEmail, replyEmail } = require("./_email");
+const { welcomeEmail, replyEmail, waitlistEmail } = require("./_email");
 
 const FORMS = {
   contact: { subj: "Nova mensagem (booking / imprensa / colaboração)", phone: true },
   order: { subj: "Novo pedido da loja Porto — Havana", phone: true },
   newsletter: { subj: "Nova inscrição na lista 22:22", subscribe: true },
+  waitlist: { subj: "Lista de espera Habana 2A (ORAMAS AUDIO)", subscribe: true, list: "BREVO_WAITLIST_ID", tag: "WAITLIST_HABANA2A" },
 };
 const LANGS = ["en", "es", "pt", "it", "fr"];
 // catálogo da loja (preços em cêntimos) — confirmado no servidor, não confiamos no browser
@@ -103,8 +104,8 @@ module.exports = async (req, res) => {
 
     // 2. guardar contacto na Brevo (só com consentimento)
     if (p.marketing) {
-      const listId = Number(process.env.BREVO_LIST_ID);
-      const base = { email, updateEnabled: true, attributes: { SOURCE: "lukaoramas.com", LANG: lang } };
+      const listId = Number(process.env[cfg.list || "BREVO_LIST_ID"]);
+      const base = { email, updateEnabled: true, attributes: { SOURCE: cfg.tag || "lukaoramas.com", LANG: lang } };
       if (name) base.attributes.FIRSTNAME = name;
       if (listId) base.listIds = [listId];
       const e164 = phone ? (phone.startsWith("+") ? phone : "+" + phone) : "";
@@ -113,7 +114,8 @@ module.exports = async (req, res) => {
     }
 
     // 3. email ao visitante, em HTML, na língua do site
-    const mail = cfg.subscribe
+    const mail = p.form === "waitlist" ? waitlistEmail({ name, lang })
+      : cfg.subscribe
       ? welcomeEmail({ name, lang })
       : replyEmail({ name, lang, form: p.form, items: items.map((x) => ({ name: x.name, size: x.size, qty: x.qty, price: eur(x.line) })), total: items.length ? eur(total) : "" });
     await brevo("/smtp/email", {

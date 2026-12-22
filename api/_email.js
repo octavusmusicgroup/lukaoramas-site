@@ -111,4 +111,22 @@ function replyEmail({ name, lang, form, items = [], total = "" }) {
   return { subject: k[0], html: shell({ lang, preheader: k[2], body }) };
 }
 
-module.exports = { welcomeEmail, replyEmail };
+const WL = {
+  en: ["You’re on the Habana 2A waitlist", "You’re on the list.", "Thank you for your interest in Habana 2A, the ORAMAS AUDIO optical compressor (VST3). You’ll be the first to know when it launches."],
+  es: ["Estás en la lista de espera de Habana 2A", "Ya estás en la lista.", "Gracias por tu interés en Habana 2A, el compresor óptico de ORAMAS AUDIO (VST3). Serás el primero en saber cuándo sale."],
+  pt: ["Estás na lista de espera do Habana 2A", "Já estás na lista.", "Obrigado pelo interesse no Habana 2A, o compressor ótico da ORAMAS AUDIO (VST3). Vais ser o primeiro a saber quando sai."],
+  it: ["Sei nella lista d’attesa di Habana 2A", "Sei nella lista.", "Grazie per l’interesse in Habana 2A, il compressore ottico ORAMAS AUDIO (VST3). Sarai il primo a sapere quando esce."],
+  fr: ["Vous êtes sur la liste d’attente Habana 2A", "Vous êtes sur la liste.", "Merci de votre intérêt pour Habana 2A, le compresseur optique ORAMAS AUDIO (VST3). Vous serez le premier informé de sa sortie."],
+};
+function waitlistEmail({ name, lang }) {
+  const t = T[lang] || T.en, w = WL[lang] || WL.en;
+  const body = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr><td><img src="${IMG}habana2a.jpg" width="600" alt="Habana 2A — ORAMAS AUDIO" style="display:block;width:100%;max-width:600px;height:auto;border:0"></td></tr>
+  <tr><td class="px" style="padding:38px 40px 36px">
+  <p style="margin:0 0 10px;font-family:${SANS};font-size:12px;letter-spacing:3px;color:${C.aqua}">ORAMAS AUDIO · HABANA 2A</p>
+  <h1 class="h1" style="margin:0 0 18px;font-family:${DISP};font-size:44px;line-height:1.05;font-weight:400;color:${C.sand}">${w[1]}</h1>
+  <p style="margin:0;font-family:${SANS};font-size:17px;line-height:1.6;font-weight:300;color:${C.sand2}">${hello(t, name)}<br>${w[2]}</p></td></tr></table>`;
+  return { subject: w[0], html: shell({ lang, preheader: w[2], body }) };
+}
+
+module.exports = { welcomeEmail, replyEmail, waitlistEmail };

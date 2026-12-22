@@ -194,6 +194,28 @@ S.update({
  "bag_ok": T("Check your email: you’ll find a copy of your request. We reply within 48 hours.", "Revisa tu email: tienes una copia de tu pedido. Respondemos en 48 horas.", "Vê o teu email: tens lá uma cópia do teu pedido. Respondemos em 48 horas.", "Controlla la tua email: trovi una copia della richiesta. Rispondiamo entro 48 ore.", "Consultez vos emails : vous y trouverez une copie de votre demande. Nous répondons sous 48 heures."),
 })
 
+S.update({
+ "oa_label": T("ORAMAS AUDIO · plugins", "ORAMAS AUDIO · plugins", "ORAMAS AUDIO · plugins", "ORAMAS AUDIO · plugin", "ORAMAS AUDIO · plugins"),
+ "oa_h": T("Habana 2A", "Habana 2A", "Habana 2A", "Habana 2A", "Habana 2A"),
+ "oa_sub": T("Optical compressor · VST3", "Compresor óptico · VST3", "Compressor ótico · VST3", "Compressore ottico · VST3", "Compresseur optique · VST3"),
+ "oa_p": T("The compressor I use on my own vocals, now as a plugin. Smooth optical compression that keeps the voice dense and forward, with an analogue-style character that grows as it works harder.",
+           "El compresor que uso en mis propias voces, ahora como plugin. Compresión óptica suave que mantiene la voz densa y al frente, con un carácter analógico que crece cuanto más trabaja.",
+           "O compressor que uso nas minhas próprias vozes, agora em plugin. Compressão ótica suave que mantém a voz densa e à frente, com um carácter analógico que cresce quanto mais trabalha.",
+           "Il compressore che uso sulle mie voci, ora come plugin. Compressione ottica morbida che tiene la voce densa e in primo piano, con un carattere analogico che cresce più lavora.",
+           "Le compresseur que j’utilise sur mes propres voix, désormais en plugin. Une compression optique douce qui garde la voix dense et en avant, avec un caractère analogique qui grandit à mesure qu’il travaille."),
+ "oa_feats": [T("Limit / Compress, Gain and Peak Reduction", "Limit / Compress, Gain y Peak Reduction", "Limit / Compress, Gain e Peak Reduction", "Limit / Compress, Gain e Peak Reduction", "Limit / Compress, Gain et Peak Reduction"),
+              T("Hi Freq: shapes what the compressor listens to, not the EQ", "Hi Freq: cambia lo que escucha el compresor, no la ecualización", "Hi Freq: muda o que o compressor ouve, não a equalização", "Hi Freq: cambia ciò che ascolta il compressore, non l’EQ", "Hi Freq : change ce qu’écoute le compresseur, pas l’égalisation"),
+              T("Dry / Wet mix for parallel compression", "Mezcla Dry / Wet para compresión en paralelo", "Mistura Dry / Wet para compressão em paralelo", "Mix Dry / Wet per la compressione parallela", "Mix Dry / Wet pour la compression parallèle"),
+              T("VU meter: gain reduction, +4 and +10", "Vúmetro: reducción de ganancia, +4 y +10", "VU meter: redução de ganho, +4 e +10", "VU meter: riduzione di guadagno, +4 e +10", "VU-mètre : réduction de gain, +4 et +10")],
+ "oa_soon": T("Coming soon", "Muy pronto", "Em breve", "In arrivo", "Bientôt"),
+ "oa_wait_p": T("Join the waitlist and be the first to know when it launches.", "Entra en la lista de espera y sé el primero en saber cuándo sale.", "Entra na lista de espera e sê o primeiro a saber quando sai.", "Entra nella lista d’attesa e sii il primo a sapere quando esce.", "Rejoignez la liste d’attente et soyez le premier informé de la sortie."),
+ "oa_c": T("I want to be notified when Habana 2A launches and I have read the {priv}. *", "Quiero recibir el aviso cuando salga Habana 2A y he leído la {priv}. *", "Quero ser avisado quando o Habana 2A sair e li a {priv}. *", "Voglio essere avvisato quando esce Habana 2A e ho letto l’{priv}. *", "Je veux être prévenu de la sortie de Habana 2A et j’ai lu la {priv}. *"),
+ "oa_b": T("Join the waitlist", "Entrar en la lista", "Entrar na lista", "Entra nella lista", "Rejoindre la liste"),
+ "oa_ok_t": T("You’re on the waitlist.", "Ya estás en la lista.", "Já estás na lista.", "Sei nella lista.", "Vous êtes sur la liste."),
+ "oa_ok": T("We’ll email you as soon as Habana 2A is available.", "Te escribiremos en cuanto Habana 2A esté disponible.", "Escrevemos-te assim que o Habana 2A estiver disponível.", "Ti scriveremo appena Habana 2A sarà disponibile.", "Nous vous écrirons dès que Habana 2A sera disponible."),
+ "wardrobe": T("Wardrobe", "Ropa", "Roupa", "Abbigliamento", "Vêtements"),
+})
+
 RELEASES = [
  {"slug": "valeria", "title": "VALÉRIA", "who": "Luka Oramas", "year": "2026", "img": "rel-valeria", "p": "valeria_p",
   "links": [("Spotify", "https://open.spotify.com/track/3gkLtWM65HrpSDmvWC9X1P"), ("YouTube", "https://youtu.be/Pv8SIjFgLe4")]},

@@ -650,3 +650,20 @@ body.p-list .cart-n{background:var(--noite);color:var(--aqua)}
 .hour .btn:disabled,.modal-box.aqua .btn:disabled{border-color:rgba(18,26,27,.3)!important;color:rgba(18,26,27,.5)!important}
 .needcheck{color:var(--aqua)}
 .hour .needcheck,.modal-box.aqua .needcheck{color:rgba(18,26,27,.8)}
+/* loja: navegação interna + ORAMAS AUDIO */
+.storenav{display:flex;gap:28px;margin-bottom:36px;border-bottom:1px solid var(--line)}
+.storenav a{text-decoration:none;font-size:12.5px;letter-spacing:.2em;color:var(--areia2);padding:0 0 14px;border-bottom:1px solid transparent;margin-bottom:-1px}
+.storenav a:hover{color:var(--aqua);border-color:var(--aqua)}
+.oaudio{background:var(--noite2);scroll-margin-top:84px}
+#wardrobe{scroll-margin-top:110px}
+.oa-pic{margin:0 0 clamp(28px,4vw,48px)}
+.oa-pic img{width:100%;aspect-ratio:16/8;object-fit:cover;object-position:50% 50%}
+.oa-g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.oa-soon{display:inline-block;font-size:11px;letter-spacing:.22em;text-transform:lowercase;color:var(--noite);background:var(--ouro);padding:6px 12px;margin-bottom:18px}
+.oaudio h2{font-size:clamp(40px,5vw,68px);letter-spacing:.03em}
+.oa-sub{color:var(--aqua);font-size:13px;letter-spacing:.2em;text-transform:lowercase;margin-top:10px}
+.oa-f{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--line)}
+.oa-f li{padding:12px 0;border-bottom:1px solid var(--line);color:var(--areia2);font-size:15.5px}
+.oa-w{background:var(--noite3);padding:clamp(24px,3vw,36px)}
+.oa-w>p{font-family:var(--disp);font-size:21px;line-height:1.3;margin-bottom:20px}
+@media (max-width:860px){.oa-g{grid-template-columns:1fr}.oa-pic img{aspect-ratio:16/10}}

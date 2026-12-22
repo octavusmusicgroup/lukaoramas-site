@@ -309,8 +309,22 @@ def page_store(c):
                     f'<button type="button" class="btn btn-aqua add" data-add="{p["id"]}" data-added="{E(c.t("added"))}">{c.t("add_bag")}</button></div></article>' for p in PRODUCTS)
     steps = "".join(f"<li><span>{i + 1}</span>{c.tr(s)}</li>" for i, s in enumerate(S["how_steps"]))
     return (pintro(c, c.t("store_label"), c.t("store_h"), c.t("store_p"))
-            + f'<section class="store"><div class="w"><div class="prods-l">{cards}</div>'
-            f'<div class="how"><h2>{c.t("how")}</h2><ol>{steps}</ol><p class="muted small">{c.t("shipping")}</p></div></div></section>')
+            + f'<nav class="storenav w" aria-label="{c.t("store_label")}"><a href="#wardrobe">{c.t("wardrobe")}</a><a href="#oramas-audio">ORAMAS AUDIO</a></nav>'
+            + f'<section class="store" id="wardrobe"><div class="w"><div class="prods-l">{cards}</div>'
+            f'<div class="how"><h2>{c.t("how")}</h2><ol>{steps}</ol><p class="muted small">{c.t("shipping")}</p></div></div></section>'
+            + oramas_audio(c))
+
+def oramas_audio(c):
+    feats = "".join(f"<li>{c.tr(f)}</li>" for f in S["oa_feats"])
+    form = (f'<form class="nlform" data-form="waitlist" data-nl data-title="{E(c.t("oa_ok_t"))}" data-contact="{E(c.t("oa_ok"))}" novalidate>'
+            f'<div class="two"><div class="field"><label for="w-name">{c.t("f_name")} *</label><input id="w-name" required autocomplete="given-name"></div>'
+            f'<div class="field"><label for="w-mail">{c.t("f_email")} *</label><input id="w-mail" type="email" required autocomplete="email"></div></div>'
+            f'<label class="check"><input type="checkbox" required data-consent="marketing"><span>{c.t("oa_c").replace("{priv}", priv_a(c))}</span></label>'
+            f'<div><button class="btn btn-aqua" type="submit">{c.t("oa_b")}</button></div></form>')
+    return (f'<section class="oaudio" id="oramas-audio"><div class="w"><p class="lbl">{c.t("oa_label")}</p>'
+            f'<figure class="oa-pic">{img(c, "ox-habana-hero", "Habana 2A — ORAMAS AUDIO", sizes="(max-width:1240px) 92vw, 1200px")}</figure>'
+            f'<div class="oa-g"><div><span class="oa-soon">{c.t("oa_soon")}</span><h2>{c.t("oa_h")}</h2><p class="oa-sub">{c.t("oa_sub")}</p><p class="lead">{c.t("oa_p")}</p><ul class="oa-f">{feats}</ul></div>'
+            f'<div class="oa-w"><p>{c.t("oa_wait_p")}</p>{form}</div></div></div></section>')
 
 def cart_drawer(c):
     prods = {p["id"]: {"name": p["name"], "price": p["price"], "cents": p["cents"], "img": c.a("img/" + p["img"] + "-sm.webp")} for p in PRODUCTS}
