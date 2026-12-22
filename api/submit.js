@@ -4,13 +4,13 @@
 //   BREVO_LIST_ID   (opcional)     número da lista "Lista 22:22" na Brevo
 //   NOTIFY_EMAIL    (opcional)     para onde vão os pedidos      (por defeito contact@lukaoramas.com)
 //   SENDER_EMAIL    (opcional)     remetente verificado na Brevo (por defeito contact@lukaoramas.com)
-const { welcomeEmail, replyEmail, waitlistEmail } = require("./_email");
+const { welcomeEmail, replyEmail, waitlistEmail, internalEmail } = require("./_email");
 
 const FORMS = {
-  contact: { subj: "Nova mensagem (booking / imprensa / colaboração)", phone: true },
-  order: { subj: "Novo pedido da loja Porto — Havana", phone: true },
-  newsletter: { subj: "Nova inscrição na lista 22:22", subscribe: true },
-  waitlist: { subj: "Lista de espera Habana 2A (ORAMAS AUDIO)", subscribe: true, list: "BREVO_WAITLIST_ID", tag: "WAITLIST_HABANA2A" },
+  contact: { subj: "Nova mensagem (booking / imprensa / colaboração)", kind: "CONTACTO", title: "Nova mensagem", phone: true },
+  order: { subj: "Novo pedido da loja Porto — Havana", kind: "LOJA · PORTO — HAVANA", title: "Novo pedido", phone: true },
+  newsletter: { subj: "Nova inscrição na lista 22:22", kind: "LISTA 22:22", title: "Nova inscrição", subscribe: true },
+  waitlist: { subj: "Lista de espera Habana 2A (ORAMAS AUDIO)", kind: "ORAMAS AUDIO · HABANA 2A", title: "Nova inscrição na lista de espera", subscribe: true, list: "BREVO_WAITLIST_ID", tag: "WAITLIST_HABANA2A" },
 };
 const LANGS = ["en", "es", "pt", "it", "fr"];
 // catálogo da loja (preços em cêntimos) — confirmado no servidor, não confiamos no browser
@@ -90,16 +90,14 @@ module.exports = async (req, res) => {
 
   try {
     // 1. aviso interno com todos os dados
-    const rows = fields.map(([k, v]) => `<tr><td style="padding:6px 14px 6px 0;color:#6d7b7a;vertical-align:top">${esc(k)}</td><td style="padding:6px 0;white-space:pre-wrap">${esc(v)}</td></tr>`).join("");
     await brevo("/smtp/email", {
       sender: { name: "Site Luka Oramas", email: from },
       to: [{ email: notify }],
       replyTo: { email, name: name || email },
       subject: `${cfg.subj}${items.length ? " · " + eur(total) : ""}${name ? " · " + name : ""}`,
-      htmlContent: `<div style="font-family:Arial,sans-serif;font-size:15px;color:#121A1B"><h2 style="margin:0 0 12px;font-weight:400">${esc(cfg.subj)}</h2><table>${rows}</table>`
-        + (items.length ? `<h3 style="margin:18px 0 8px;font-weight:400">Peças pedidas</h3><table style="border-collapse:collapse">${items.map((x) => `<tr><td style="padding:6px 16px 6px 0">${esc(x.name)}</td><td style="padding:6px 16px 6px 0">Tamanho ${esc(x.size)}</td><td style="padding:6px 16px 6px 0">× ${x.qty}</td><td style="padding:6px 0;text-align:right">${eur(x.line)}</td></tr>`).join("")}<tr><td colspan="3" style="padding:10px 16px 0 0;border-top:1px solid #ccc"><b>Subtotal (sem portes)</b></td><td style="padding:10px 0 0;border-top:1px solid #ccc;text-align:right"><b>${eur(total)}</b></td></tr></table>` : "")
-        + `<p><b>Lista 22:22:</b> ${p.marketing ? "sim, aceitou" : "não"} · <b>Privacidade/Termos:</b> ${p.legal ? "aceites" : "—"}</p>`
-        + `<p style="color:#6d7b7a;font-size:12px">Página: ${esc(p.page)} · Idioma: ${lang.toUpperCase()} · ${esc(when)}</p></div>`,
+      htmlContent: internalEmail({ title: cfg.title, kind: cfg.kind, name, email, phone, fields, page: p.page, lang, when,
+        items: items.map((x) => ({ name: x.name, size: x.size, qty: x.qty, price: eur(x.line) })), total: items.length ? eur(total) : "",
+        marketing: !!p.marketing, legal: !!p.legal }),
     }, key);
 
     // 2. guardar contacto na Brevo (só com consentimento)

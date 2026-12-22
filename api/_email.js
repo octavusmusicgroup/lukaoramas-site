@@ -129,4 +129,33 @@ function waitlistEmail({ name, lang }) {
   return { subject: w[0], html: shell({ lang, preheader: w[2], body }) };
 }
 
-module.exports = { welcomeEmail, replyEmail, waitlistEmail };
+// Aviso interno (para contact@lukaoramas.com), em PT, com a mesma identidade
+function internalEmail({ title, kind, name, email, phone, fields = [], items = [], total = "", marketing, legal, page, lang, when }) {
+  const row = (k, v) => `<tr><td valign="top" width="130" style="width:130px;padding:11px 16px 11px 0;border-bottom:1px solid ${C.line};font-family:${SANS};font-size:12px;letter-spacing:1.5px;color:${C.mute};">${esc(k).toLowerCase()}</td><td style="padding:11px 0;border-bottom:1px solid ${C.line};font-family:${SANS};font-size:15px;line-height:1.5;color:${C.sand};white-space:pre-wrap">${esc(v)}</td></tr>`;
+  const chip = (on, label) => `<span style="display:inline-block;margin:0 6px 6px 0;padding:6px 12px;font-family:${SANS};font-size:12px;letter-spacing:1px;background:${on ? C.aqua : C.band};color:${on ? C.bg : C.mute}">${on ? "✓" : "—"} ${label}</span>`;
+  const tel = String(phone || "").replace(/[^\d+]/g, "");
+  const wa = tel ? "https://wa.me/" + tel.replace(/^\+/, "") : "";
+  const itemsHtml = items.length ? `<tr><td class="px" style="padding:6px 40px 8px"><p style="margin:0 0 10px;font-family:${SANS};font-size:12px;letter-spacing:3px;color:${C.aqua}">PEÇAS PEDIDAS</p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid ${C.line}">${items.map((x) => `<tr><td style="padding:12px 0;border-bottom:1px solid ${C.line};font-family:${DISP};font-size:17px;color:${C.sand}">${esc(x.name)}<div style="font-family:${SANS};font-size:13px;color:${C.mute};letter-spacing:1px;margin-top:3px">Tamanho ${esc(x.size)} · × ${esc(x.qty)}</div></td><td align="right" style="padding:12px 0;border-bottom:1px solid ${C.line};font-family:${SANS};font-size:15px;color:${C.sand}">${esc(x.price)}</td></tr>`).join("")}
+    <tr><td style="padding:14px 0 0;font-family:${SANS};font-size:13px;letter-spacing:1px;color:${C.mute}">Subtotal (sem portes)</td><td align="right" style="padding:14px 0 0;font-family:${DISP};font-size:26px;color:${C.aqua}">${esc(total)}</td></tr></table></td></tr>` : "";
+  const body = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+  <tr><td class="px" style="padding:34px 40px 8px"><span style="display:inline-block;padding:6px 12px;background:${C.gold};color:${C.bg};font-family:${SANS};font-size:11px;letter-spacing:2px">${esc(kind)}</span>
+  <h1 class="h1" style="margin:18px 0 6px;font-family:${DISP};font-size:36px;line-height:1.1;font-weight:400;color:${C.sand}">${esc(title)}</h1>
+  <p style="margin:0 0 22px;font-family:${SANS};font-size:16px;color:${C.sand2}">${esc(name || email)}${total ? ` · <span style="color:${C.aqua}">${esc(total)}</span>` : ""}</p>
+  ${btn("Responder por email", "mailto:" + encodeURIComponent(email))}${wa ? btn("WhatsApp", wa, false) : ""}${tel ? btn("Ligar", "tel:" + tel, false) : ""}</td></tr>
+  ${itemsHtml}
+  <tr><td class="px" style="padding:22px 40px 8px"><p style="margin:0 0 6px;font-family:${SANS};font-size:12px;letter-spacing:3px;color:${C.aqua}">DADOS</p>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${fields.map(([k, v]) => row(k, v)).join("")}</table></td></tr>
+  <tr><td class="px" style="padding:18px 40px 30px">${chip(!!legal, "Privacidade e Termos")}${chip(!!marketing, "Lista 22:22")}
+  <p style="margin:14px 0 0;font-family:${SANS};font-size:12px;color:${C.mute}">Página ${esc(page)} · Língua ${esc(String(lang).toUpperCase())} · ${esc(when)}</p></td></tr></table>`;
+  return `<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<style>@media (max-width:620px){.px{padding-left:22px!important;padding-right:22px!important}.h1{font-size:30px!important}}</style></head>
+<body style="margin:0;padding:0;background:${C.bg}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="${C.bg}" style="background:${C.bg}"><tr><td align="center" style="padding:26px 12px">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px">
+<tr><td class="px" style="padding:4px 40px 22px"><img src="${IMG}logo.png" width="170" alt="luka oramas" style="display:block;border:0;width:170px;height:auto"></td></tr>
+<tr><td bgcolor="${C.card}" style="background:${C.card};border-top:2px solid ${C.aqua}">${body}</td></tr>
+<tr><td class="px" style="padding:18px 40px;font-family:${SANS};font-size:12px;color:${C.mute}">Aviso interno de lukaoramas.com · Responder a este email responde diretamente ao cliente.</td></tr>
+</table></td></tr></table></body></html>`;
+}
+
+module.exports = { welcomeEmail, replyEmail, waitlistEmail, internalEmail };
