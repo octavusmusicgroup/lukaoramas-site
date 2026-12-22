@@ -166,6 +166,16 @@ S.update({
  "tile_list": T("New songs before anyone else.", "Canciones nuevas antes que nadie.", "Canções novas antes de toda a gente.", "Canzoni nuove prima di tutti.", "Les nouvelles chansons avant tout le monde."),
 })
 
+S.update({
+ "pop_store_h": T("The Road Team wardrobe.", "La ropa del Road Team.", "O guarda-roupa da Road Team.", "Il guardaroba della Road Team.", "La garde-robe de la Road Team."),
+ "pop_store_p": T("Porto — Havana: limited pieces, made to order. No online payment, we confirm everything with you.", "Porto — Havana: piezas limitadas, por encargo. Sin pago online, lo confirmamos todo contigo.", "Porto — Havana: peças limitadas, por encomenda. Sem pagamento online, confirmamos tudo contigo.", "Porto — Havana: capi limitati, su ordinazione. Nessun pagamento online, confermiamo tutto con te.", "Porto — Havana : pièces limitées, sur commande. Aucun paiement en ligne, nous confirmons tout avec vous."),
+ "pop_soc_h": T("Stay close to the music.", "Quédate cerca de la música.", "Fica perto da música.", "Resta vicino alla musica.", "Restez près de la musique."),
+ "pop_soc_p": T("Follow me where the new songs land first.", "Sígueme donde llegan primero las canciones nuevas.", "Segue-me onde as canções novas chegam primeiro.", "Seguimi dove arrivano prima le canzoni nuove.", "Suivez-moi là où les nouvelles chansons arrivent en premier."),
+ "follow_on": T("Follow on", "Seguir en", "Seguir no", "Segui su", "Suivre sur"),
+ "subscribe_yt": T("Subscribe on", "Suscribirme en", "Subscrever no", "Iscriviti su", "S’abonner sur"),
+ "later": T("Not now", "Ahora no", "Agora não", "Non ora", "Pas maintenant"),
+})
+
 RELEASES = [
  {"slug": "valeria", "title": "VALÉRIA", "who": "Luka Oramas", "year": "2026", "img": "rel-valeria", "p": "valeria_p",
   "links": [("Spotify", "https://open.spotify.com/track/3gkLtWM65HrpSDmvWC9X1P"), ("YouTube", "https://youtu.be/Pv8SIjFgLe4")]},

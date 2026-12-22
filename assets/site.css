@@ -511,3 +511,23 @@ body.p-list .btn-aqua:hover{background:var(--noite3);color:var(--areia)}
 .hpic:nth-child(2) img{object-position:50% 28%}
 .strip img{object-position:50% 25%}
 .hero-h .wm{width:min(520px,68vw)}
+/* pop-ups loja e redes */
+.pop-box{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;width:min(760px,100%);align-items:center}
+.pop-img{background:var(--areia)}
+.pop-img img{width:100%;aspect-ratio:1;object-fit:cover}
+.pop-t h3{font-size:30px}
+.pop-t>p:not(.lbl){color:var(--areia2);margin-top:12px}
+.pop-t .ctas{margin-top:24px}
+@media (max-width:640px){.pop-box{grid-template-columns:1fr}.pop-img img{aspect-ratio:16/10}}
+#socpop .modal-box{width:min(560px,100%)}
+.soc-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:8px}
+.soc-big{display:flex;align-items:center;gap:14px;padding:20px;background:var(--noite3);text-decoration:none;color:var(--areia);transition:background .3s,color .3s}
+.soc-big .ico{width:26px;height:26px;flex:none}
+.soc-big span{display:flex;flex-direction:column;font-family:var(--disp);font-size:20px;line-height:1.15}
+.soc-big small{font-family:var(--text);font-size:11px;letter-spacing:.2em;text-transform:lowercase;color:var(--mute)}
+.soc-big:hover{background:var(--aqua);color:var(--noite)}
+.soc-big:hover small{color:var(--noite)}
+.soc-big.first{background:var(--aqua);color:var(--noite)}
+.soc-big.first small{color:rgba(18,26,27,.7)}
+.soc-big.first:hover{background:var(--areia)}
+@media (max-width:460px){.soc-grid{grid-template-columns:1fr}}

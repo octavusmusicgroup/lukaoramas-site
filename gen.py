@@ -184,7 +184,19 @@ def overlays(c):
             f'</div><div class="cookie-btns"><button type="button" class="btn btn-s" data-cookie="save">{c.t("ck_save")}</button><button type="button" class="btn btn-s btn-aqua" data-cookie="all">{c.t("ck_accept")}</button></div></div></div>\n'
             f'<div class="modal nl" id="nlmodal" hidden role="dialog" aria-modal="true" aria-labelledby="nl-title"><div class="modal-bg" data-close></div><div class="modal-box aqua">'
             f'<button type="button" class="x" data-close aria-label="{c.t("close")}">&times;</button><p class="big2222" aria-hidden="true">22:22</p><h3 id="nl-title">{c.t("nl_pop_h")}</h3><p>{c.t("nl_p")}</p>'
-            + nl_form(c, "pop") + '</div></div>\n' + order)
+            + nl_form(c, "pop") + '</div></div>\n' + popups(c) + order)
+
+def popups(c):
+    store = ("" if c.page == "store" else
+        f'<div class="modal pop" id="storepop" hidden role="dialog" aria-modal="true" aria-labelledby="sp-title"><div class="modal-bg" data-close></div><div class="modal-box pop-box">'
+        f'<button type="button" class="x" data-close aria-label="{c.t("close")}">&times;</button><div class="pop-img">{img(c, "mx-polo", "Baseball Polo Oramas 24", sizes="300px", small=True)}</div>'
+        f'<div class="pop-t"><p class="lbl">{c.t("store_label")}</p><h3 id="sp-title">{c.t("pop_store_h")}</h3><p>{c.t("pop_store_p")}</p>'
+        f'<div class="ctas"><a class="btn btn-aqua" href="{c.href("store")}">{c.t("store_cta")}</a><button type="button" class="btn" data-close>{c.t("later")}</button></div></div></div></div>\n')
+    links = [("spotify", "Spotify", LINKS["spotify"], "follow_on"), ("youtube", "YouTube", LINKS["youtube"] + "?sub_confirmation=1", "subscribe_yt"), ("instagram", "Instagram", LINKS["instagram"], "follow_on"), ("apple", "Apple Music", LINKS["apple"], "follow_on")]
+    soc = "".join(f'<a class="soc-big{" first" if i == 0 else ""}" href="{u}" target="_blank" rel="noopener">{icon(k)}<span><small>{c.t(lab)}</small>{n}</span></a>' for i, (k, n, u, lab) in enumerate(links))
+    return store + (f'<div class="modal pop" id="socpop" hidden role="dialog" aria-modal="true" aria-labelledby="so-title"><div class="modal-bg" data-close></div><div class="modal-box">'
+        f'<button type="button" class="x" data-close aria-label="{c.t("close")}">&times;</button><p class="lbl">luka oramas</p><h3 id="so-title">{c.t("pop_soc_h")}</h3><p>{c.t("pop_soc_p")}</p>'
+        f'<div class="soc-grid">{soc}</div></div></div>\n')
 
 def ext(href):
     return ' target="_blank" rel="noopener"' if href.startswith("http") else ""

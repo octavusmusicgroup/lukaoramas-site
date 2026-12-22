@@ -121,10 +121,18 @@ var omgLS={get:function(k){try{return localStorage.getItem(k)}catch(e){return nu
 
   /* newsletter 30 s */
   var nl=document.getElementById('nlmodal');
-  if(nl&&!/(contact|store|list)(\.html)?$/.test(location.pathname)){
-    var st=omgLS.get('lo_nl'),ok=!st||(st!=='sub'&&Date.now()-Number(st)>14*864e5);
-    if(ok)setTimeout(function(){if(!document.querySelector('.modal:not([hidden])')&&!document.querySelector('#cookiebar:not([hidden])'))open(nl)},40000);
-  }
+  /* sequência: loja ao 1 min, redes ao 2.º min, lista 22:22 aos 4 min; cada uma no máximo 1x por semana */
+  var T0p=Date.now();
+  function due(key,days){var v=omgLS.get(key);return !v||(v!=='sub'&&v!=='done'&&Date.now()-Number(v)>days*864e5)}
+  function show(m,key,at){if(!m||!due(key,key==='lo_nl'?14:7))return;
+    (function tryOpen(){var wait=at-(Date.now()-T0p);
+      if(wait>0)return setTimeout(tryOpen,wait);
+      if(document.querySelector('.modal:not([hidden])')||document.querySelector('#cookiebar:not([hidden])')||document.hidden)return setTimeout(tryOpen,5000);
+      open(m);omgLS.set(key,String(Date.now()))})()}
+  show(document.getElementById('storepop'),'lo_pop_store',60000);
+  show(document.getElementById('socpop'),'lo_pop_soc',120000);
+  if(nl&&!/(contact|store|list)(\.html)?$/.test(location.pathname))show(nl,'lo_nl',240000);
+  document.querySelectorAll('.soc-big,#storepop .btn-aqua').forEach(function(a){a.addEventListener('click',function(){var m=a.closest('.modal');omgLS.set(m.id==='socpop'?'lo_pop_soc':'lo_pop_store','done')})});
 
   /* loja */
   var om=document.getElementById('ordermodal');
