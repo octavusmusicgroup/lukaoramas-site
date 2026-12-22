@@ -114,6 +114,7 @@ html.lock{overflow:hidden}
 .the-hour{position:absolute;top:110px;left:0;right:0;text-align:center;font-family:var(--disp);font-size:clamp(20px,2.4vw,30px);color:var(--ouro);padding:0 var(--gutr) 0 var(--gut)}
 body.h2222 .c-t{color:var(--ouro);animation:pulse 2.2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.55}}
+@media (max-width:700px){.hpic img{object-position:var(--mpos,50% 40%)}}
 @media (max-width:760px){
   .hero-in{grid-template-columns:1fr;grid-template-areas:"kick" "h" "sign" "tr" "clock" "ctas"}
   .clock{justify-self:start;text-align:left;border-left:0;padding-left:0;border-top:1px solid rgba(247,240,227,.28);padding-top:16px;margin-top:26px;width:100%;flex-direction:row;align-items:baseline;gap:16px}
