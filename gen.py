@@ -71,6 +71,7 @@ def social_row(cls="soc"):
 LOGO = open(ROOT / "assets/logo.svg").read().replace('<svg ', '<svg class="wm" ', 1)
 MONO = open(ROOT / "assets/mono.svg").read().replace('<svg ', '<svg class="mono" ', 1)
 
+BAG = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>'
 NAV = [("index", "nav_home"), ("music", "nav_music"), ("credits", "nav_credits"), ("sessions", "nav_sessions"), ("about", "nav_about"), ("store", "nav_store"), ("contact", "nav_contact")]
 
 def head(c, title, desc, og="og.jpg", cls=""):
@@ -114,6 +115,7 @@ def header(c):
 <a class="logo" href="{c.href("index")}" aria-label="Luka Oramas">{LOGO}</a>
 <nav aria-label="Main"><ul>{li}</ul></nav>
 <div class="right"><span class="langs">{langsw(c)}</span><a class="btn btn-s btn-aqua" href="{LINKS["spotify"]}" target="_blank" rel="noopener">{icon("spotify")}{c.t("listen")}</a>
+<button type="button" class="cartbtn" data-cart-open aria-label="{c.t("bag")}">{BAG}<span class="cart-n" data-cart-n>0</span></button>
 <button class="burger" id="burger" aria-label="{c.t("menu")}" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button></div>
 </div></header>
 <nav class="mnav" id="mnav" aria-label="Menu">{ml}<span class="langs">{langsw(c)}</span>{social_row()}</nav>
@@ -163,19 +165,7 @@ def overlays(c):
     def ck(key, name, desc, fixed=False):
         inp = '<input type="checkbox" checked disabled>' if fixed else f'<input type="checkbox" data-ck="{key}">'
         return f'<label class="ck"><span><b>{name}</b><small>{desc}</small></span>{inp}</label>'
-    order = ""
-    if c.page == "store":
-        sizes = "".join(f"<option>{s}</option>" for s in ["S", "M", "L", "XL"])
-        order = (f'<div class="modal" id="ordermodal" hidden role="dialog" aria-modal="true" aria-labelledby="om-title"><div class="modal-bg" data-close></div><div class="modal-box">'
-                 f'<button type="button" class="x" data-close aria-label="{c.t("close")}">&times;</button><p class="lbl">{c.t("order_h")}</p><h3 id="om-title"></h3><p class="muted">{c.t("order_p")}</p>'
-                 f'<form class="cform" data-form="order" data-contact="{E(c.t("order_ok"))}" data-title="{E(c.t("f_ok_t"))}" novalidate><input type="hidden" id="o-item">'
-                 f'<div class="two"><div class="field" id="o-size-f"><label for="o-size">{c.t("size")} *</label><select id="o-size" required>{sizes}</select></div>'
-                 f'<div class="field"><label for="o-qty">{c.t("qty")} *</label><input id="o-qty" type="number" min="1" max="20" value="1" required></div></div>'
-                 f'<div class="field"><label for="o-name">{c.t("f_name")} *</label><input id="o-name" required autocomplete="name"></div>'
-                 f'<div class="field"><label for="o-mail">{c.t("f_email")} *</label><input id="o-mail" type="email" required autocomplete="email"></div>'
-                 f'<div class="field">{TEL(c, "o-tel")}</div>'
-                 f'<div class="field"><label for="o-city">{c.t("address")} *</label><input id="o-city" required autocomplete="address-level2"></div>'
-                 f'{consent(c)}<div><button class="btn btn-aqua" type="submit">{c.t("order_send")}</button></div></form></div></div>\n')
+    order = cart_drawer(c)
     return (f'<div class="cookie" id="cookiebar" hidden role="region" aria-label="Cookies"><div class="cookie-in"><div><b>{c.t("ck_bar_t")}</b><p>{c.t("ck_bar_p")} <a href="{c.href("cookies")}">{c.t("learn_more")}</a></p></div>'
             f'<div class="cookie-btns"><button type="button" class="btn btn-s" data-cookie-open>{c.t("ck_settings")}</button><button type="button" class="btn btn-s" data-cookie="reject">{c.t("ck_reject")}</button><button type="button" class="btn btn-s btn-aqua" data-cookie="all">{c.t("ck_accept")}</button></div></div></div>'
             f'<div class="modal" id="cookiemodal" hidden role="dialog" aria-modal="true" aria-labelledby="ck-title"><div class="modal-bg" data-close></div><div class="modal-box">'
@@ -310,13 +300,35 @@ def page_about(c):
             + contact_band(c))
 
 def page_store(c):
+    def sizes(p):
+        return "".join(f'<label class="sz"><input type="radio" name="sz-{p["id"]}" value="{s}"{" checked" if s == "M" else ""}><span>{s}</span></label>' for s in ["S", "M", "L", "XL"])
     cards = "".join(f'<article class="prod-l" id="{p["id"]}"><div class="pimg">{img(c, p["img"], p["name"], sizes="(max-width:700px) 92vw, 32vw")}</div>'
-                    f'<h2>{p["name"]}</h2><p class="price">{p["price"]}</p><p>{c.tr(p["p"])}</p><p class="muted small">S · M · L · XL</p>'
-                    f'<button type="button" class="btn btn-aqua" data-order="{p["id"]}" data-name="{E(p["name"])}" data-sizes="{"1" if p["sizes"] else "0"}">{c.t("order")}</button></article>' for p in PRODUCTS)
+                    f'<h2>{p["name"]}</h2><p class="price">{p["price"]}</p><p>{c.tr(p["p"])}</p>'
+                    f'<div class="pick" data-prod="{p["id"]}"><div class="pick-row"><span class="pk-l">{c.t("size")}</span><div class="szs">{sizes(p)}</div></div>'
+                    f'<div class="pick-row"><span class="pk-l">{c.t("qty")}</span><div class="qty"><button type="button" data-q="-1" aria-label="-">−</button><input type="number" min="1" max="20" value="1" aria-label="{c.t("qty")}"><button type="button" data-q="1" aria-label="+">+</button></div></div>'
+                    f'<button type="button" class="btn btn-aqua add" data-add="{p["id"]}" data-added="{E(c.t("added"))}">{c.t("add_bag")}</button></div></article>' for p in PRODUCTS)
     steps = "".join(f"<li><span>{i + 1}</span>{c.tr(s)}</li>" for i, s in enumerate(S["how_steps"]))
     return (pintro(c, c.t("store_label"), c.t("store_h"), c.t("store_p"))
             + f'<section class="store"><div class="w"><div class="prods-l">{cards}</div>'
             f'<div class="how"><h2>{c.t("how")}</h2><ol>{steps}</ol><p class="muted small">{c.t("shipping")}</p></div></div></section>')
+
+def cart_drawer(c):
+    prods = {p["id"]: {"name": p["name"], "price": p["price"], "cents": p["cents"], "img": c.a("img/" + p["img"] + "-sm.webp")} for p in PRODUCTS}
+    return (f'<div class="drawer" id="cart" hidden role="dialog" aria-modal="true" aria-labelledby="cart-t"><div class="drawer-bg" data-cart-close></div>'
+            f'<aside class="drawer-box"><header class="dr-h"><h3 id="cart-t">{c.t("bag")} <span data-cart-n>0</span></h3><button type="button" class="x" data-cart-close aria-label="{c.t("close")}">&times;</button></header>'
+            f'<div class="dr-body"><div class="dr-empty" data-cart-empty><p>{c.t("bag_empty")}</p><a class="btn" href="{c.href("store")}">{c.t("bag_shop")}</a></div>'
+            f'<ul class="dr-items" data-cart-items></ul>'
+            f'<div class="dr-sum" data-cart-sum><div class="dr-tot"><span>{c.t("subtotal")}</span><b data-cart-total>€0,00</b></div><p class="muted small">{c.t("bag_note")}</p>'
+            f'<form class="cform" data-form="order" data-title="{E(c.t("bag_ok_t"))}" data-contact="{E(c.t("bag_ok"))}" novalidate><h4>{c.t("your_details")}</h4>'
+            f'<div class="field"><label for="b-name">{c.t("f_name")} *</label><input id="b-name" required autocomplete="name"></div>'
+            f'<div class="field"><label for="b-mail">{c.t("f_email")} *</label><input id="b-mail" type="email" required autocomplete="email"></div>'
+            f'<div class="field">{TEL(c, "b-tel")}</div>'
+            f'<div class="field"><label for="b-street">{c.t("f_street")} *</label><input id="b-street" required autocomplete="street-address"></div>'
+            f'<div class="two"><div class="field"><label for="b-zip">{c.t("f_zip")} *</label><input id="b-zip" required autocomplete="postal-code"></div>'
+            f'<div class="field"><label for="b-city">{c.t("f_city")} *</label><input id="b-city" required autocomplete="address-level2"></div></div>'
+            f'<div class="field"><label for="b-country">{c.t("f_country")} *</label><input id="b-country" required autocomplete="country-name"></div>'
+            f'{consent(c)}<div><button class="btn btn-aqua wide" type="submit">{c.t("order_send")}</button></div></form></div></div></aside></div>'
+            f'<script>window.LOPROD={json.dumps(prods, ensure_ascii=False)};window.LOREM={json.dumps(c.t("remove"), ensure_ascii=False)}</script>\n')
 
 def page_contact(c):
     types = "".join(f"<option>{c.tr(o)}</option>" for o in S["f_types"])

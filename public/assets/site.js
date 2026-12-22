@@ -21,9 +21,8 @@ var omgLS={get:function(k){try{return localStorage.getItem(k)}catch(e){return nu
       if(/nome|name/i.test(el.id)&&!name)name=v;
       fields.push([labelOf(el),v])});
     var m=f.querySelector('[data-consent=marketing]'),lg=f.querySelector('[data-consent=legal]');
-    var item=f.querySelector('#o-item');
     return {form:f.dataset.form||'form',lang:LANG,page:location.pathname,email:email,name:name,phone:phone,
-      item:item?item.value:'',itemName:(document.getElementById('om-title')||{}).textContent||'',
+      items:f.dataset.form==='order'?(window.loCartItems?window.loCartItems():[]):undefined,
       marketing:!!(m&&m.checked),legal:lg?lg.checked:true,fields:fields,
       website:(f.querySelector('input[name=website]')||{}).value||'',elapsed:Date.now()-T0};
   }
@@ -51,7 +50,7 @@ var omgLS={get:function(k){try{return localStorage.getItem(k)}catch(e){return nu
         var er=f.querySelector('.senderr');if(er)er.remove();
         var d=document.createElement('div');d.className='sent';
         d.innerHTML='<h3></h3><p></p>';d.querySelector('h3').textContent=f.dataset.title||'';d.querySelector('p').textContent=f.dataset.contact;
-        if(f.closest('.modal')){f.hidden=true;f.after(d);if(f.hasAttribute('data-nl'))omgLS.set('lo_nl','sub')}else{f.replaceWith(d);window.scrollTo({top:d.getBoundingClientRect().top+scrollY-120,behavior:'smooth'})}})});
+        if(f.closest('.modal,.drawer')){f.hidden=true;f.after(d);if(f.hasAttribute('data-nl'))omgLS.set('lo_nl','sub')}else{f.replaceWith(d);window.scrollTo({top:d.getBoundingClientRect().top+scrollY-120,behavior:'smooth'})}})});
   });
 })();
 /* ---- telefone com indicativo e bandeira ---- */
@@ -134,17 +133,6 @@ var omgLS={get:function(k){try{return localStorage.getItem(k)}catch(e){return nu
   if(nl&&!/(contact|store|list)(\.html)?$/.test(location.pathname))show(nl,'lo_nl',240000);
   document.querySelectorAll('.soc-big,#storepop .btn-aqua').forEach(function(a){a.addEventListener('click',function(){var m=a.closest('.modal');omgLS.set(m.id==='socpop'?'lo_pop_soc':'lo_pop_store','done')})});
 
-  /* loja */
-  var om=document.getElementById('ordermodal');
-  if(om){
-    document.querySelectorAll('[data-order]').forEach(function(b){b.addEventListener('click',function(){
-      var f=om.querySelector('form'),sent=om.querySelector('.sent');if(sent)sent.remove();f.hidden=false;f.reset();
-      f.querySelectorAll('.err').forEach(function(x){x.classList.remove('err')});
-      document.getElementById('om-title').textContent=b.dataset.name.replace(/&amp;/g,'&');
-      document.getElementById('o-item').value=b.dataset.order;
-      document.getElementById('o-size-f').hidden=b.dataset.sizes!=='1';
-      open(om)})});
-  }
 })();
 /* ---- botão de enviar só fica ativo com as caixas obrigatórias marcadas ---- */
 (function(){
@@ -203,4 +191,56 @@ var omgLS={get:function(k){try{return localStorage.getItem(k)}catch(e){return nu
     if(nl!=='en'&&(I.langs||[]).indexOf(nl)>-1){omgLS.set('lo_lang',nl);var a=document.querySelector('.bar [data-lang="'+nl+'"]');if(a)location.replace(a.href)}
     else omgLS.set('lo_lang','en');
   }
+})();
+
+/* ---- saco (carrinho) estilo drawer ---- */
+(function(){
+  var P=window.LOPROD||{},KEY='lo_cart',dr=document.getElementById('cart');
+  function load(){try{var c=JSON.parse(omgLS.get(KEY)||'[]');return Array.isArray(c)?c.filter(function(x){return P[x.id]&&x.qty>0}):[]}catch(e){return[]}}
+  var cart=load();
+  function save(){omgLS.set(KEY,JSON.stringify(cart));render()}
+  function eur(c){return '€'+(c/100).toFixed(2).replace('.',',')}
+  window.loCartItems=function(){return cart.map(function(x){return {id:x.id,size:x.size,qty:x.qty}})};
+  function render(){
+    var n=cart.reduce(function(a,x){return a+x.qty},0),tot=cart.reduce(function(a,x){return a+x.qty*P[x.id].cents},0);
+    document.querySelectorAll('[data-cart-n]').forEach(function(e){e.textContent=n});
+    document.querySelectorAll('.cartbtn').forEach(function(b){b.classList.toggle('has',n>0)});
+    if(!dr)return;
+    var ul=dr.querySelector('[data-cart-items]');ul.innerHTML='';
+    cart.forEach(function(x,i){var p=P[x.id],li=document.createElement('li');li.className='dr-it';
+      li.innerHTML='<img alt=""><div class="dr-it-t"><b></b><span class="muted"></span><div class="qty sm"><button type="button" data-d="-1">−</button><span></span><button type="button" data-d="1">+</button></div></div><div class="dr-it-r"><b></b><button type="button" class="linkbtn rm"></button></div>';
+      li.querySelector('img').src=p.img;li.querySelector('.dr-it-t b').textContent=p.name;
+      li.querySelector('.dr-it-t .muted').textContent=x.size;li.querySelector('.qty span').textContent=x.qty;
+      li.querySelector('.dr-it-r b').textContent=eur(x.qty*p.cents);li.querySelector('.rm').textContent=window.LOREM||'Remove';
+      li.querySelectorAll('[data-d]').forEach(function(b){b.addEventListener('click',function(){x.qty=Math.max(1,Math.min(20,x.qty+Number(b.dataset.d)));save()})});
+      li.querySelector('.rm').addEventListener('click',function(){cart.splice(i,1);save()});
+      ul.appendChild(li)});
+    dr.querySelector('[data-cart-total]').textContent=eur(tot);
+    dr.querySelector('[data-cart-empty]').hidden=cart.length>0;
+    dr.querySelector('[data-cart-sum]').hidden=cart.length===0;
+  }
+  var last=null;
+  function open(){if(!dr)return;last=document.activeElement;var f=dr.querySelector('form'),s=dr.querySelector('.sent');
+    if(s&&cart.length){s.remove();f.hidden=false}
+    dr.hidden=false;document.documentElement.classList.add('lock');requestAnimationFrame(function(){dr.classList.add('on')});
+    setTimeout(function(){var x=dr.querySelector('.x');x&&x.focus()},60)}
+  function close(){if(!dr||dr.hidden)return;dr.classList.remove('on');setTimeout(function(){dr.hidden=true;if(!document.querySelector('.modal:not([hidden])'))document.documentElement.classList.remove('lock')},350);if(last&&last.focus)last.focus()}
+  window.loCart={open:open,close:close};
+  document.querySelectorAll('[data-cart-open]').forEach(function(b){b.addEventListener('click',open)});
+  if(dr){dr.querySelectorAll('[data-cart-close]').forEach(function(b){b.addEventListener('click',close)});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!dr.hidden)close()})}
+  /* escolher tamanho/quantidade e adicionar */
+  document.querySelectorAll('.pick').forEach(function(pk){
+    var q=pk.querySelector('input[type=number]');
+    pk.querySelectorAll('[data-q]').forEach(function(b){b.addEventListener('click',function(){q.value=Math.max(1,Math.min(20,(+q.value||1)+Number(b.dataset.q)))})});
+    pk.querySelector('[data-add]').addEventListener('click',function(){
+      var id=pk.dataset.prod,sz=(pk.querySelector('input[type=radio]:checked')||{}).value||'M',n=Math.max(1,Math.min(20,+q.value||1));
+      var ex=cart.filter(function(x){return x.id===id&&x.size===sz})[0];
+      if(ex)ex.qty=Math.min(20,ex.qty+n);else cart.push({id:id,size:sz,qty:n});
+      save();open()});
+  });
+  /* depois de enviar o pedido, esvaziar o saco */
+  var send=window.omgSend;
+  window.omgSend=function(f){return send(f).then(function(ok){if(ok&&f.dataset.form==='order'){cart=[];omgLS.set(KEY,'[]');render();dr.querySelector('[data-cart-sum]').hidden=false;dr.querySelector('[data-cart-empty]').hidden=true}return ok})};
+  render();
 })();

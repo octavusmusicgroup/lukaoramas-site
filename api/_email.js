@@ -97,13 +97,15 @@ function welcomeEmail({ name, lang }) {
   return { subject: t.nl[0], html: shell({ lang, preheader: t.pre, body }) };
 }
 
-function replyEmail({ name, lang, form, item, size, qty }) {
+function replyEmail({ name, lang, form, items = [], total = "" }) {
   const t = T[lang] || T.en;
   const k = form === "order" ? t.ord : t.req;
+  const L2 = { en: ["Size", "Subtotal (shipping not included)"], es: ["Talla", "Subtotal (envío no incluido)"], pt: ["Tamanho", "Subtotal (portes não incluídos)"], it: ["Taglia", "Subtotale (spedizione esclusa)"], fr: ["Taille", "Sous-total (livraison non incluse)"] }[lang] || ["Size", "Subtotal"];
   let extra = "";
-  if (form === "order" && item) {
-    extra = `<tr><td class="px" style="padding:0 40px 30px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid ${C.line};border-bottom:1px solid ${C.line}">
-      <tr><td style="padding:16px 0;font-family:${SANS};font-size:15px;color:${C.mute}">${t.item}</td><td align="right" style="padding:16px 0;font-family:${DISP};font-size:18px;color:${C.sand}">${esc(item)}${size ? " · " + esc(size) : ""}${qty ? " × " + esc(qty) : ""}</td></tr></table></td></tr>`;
+  if (form === "order" && items.length) {
+    const rows = items.map((x) => `<tr><td style="padding:14px 0;border-bottom:1px solid ${C.line};font-family:${DISP};font-size:17px;color:${C.sand}">${esc(x.name)}<div style="font-family:${SANS};font-size:13px;color:${C.mute};letter-spacing:1px;margin-top:4px">${L2[0]} ${esc(x.size)} · × ${esc(x.qty)}</div></td><td align="right" style="padding:14px 0;border-bottom:1px solid ${C.line};font-family:${SANS};font-size:15px;color:${C.sand}">${esc(x.price)}</td></tr>`).join("");
+    extra = `<tr><td class="px" style="padding:0 40px 30px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid ${C.line}">${rows}
+      <tr><td style="padding:16px 0 0;font-family:${SANS};font-size:13px;letter-spacing:1px;color:${C.mute}">${L2[1]}</td><td align="right" style="padding:16px 0 0;font-family:${DISP};font-size:22px;color:${C.aqua}">${esc(total)}</td></tr></table></td></tr>`;
   }
   const body = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${head(k[1], `${hello(t, name)}<br>${k[2]}`)}${extra}${valeria(t)}</table>`;
   return { subject: k[0], html: shell({ lang, preheader: k[2], body }) };

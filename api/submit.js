@@ -12,6 +12,16 @@ const FORMS = {
   newsletter: { subj: "Nova inscrição na lista 22:22", subscribe: true },
 };
 const LANGS = ["en", "es", "pt", "it", "fr"];
+// catálogo da loja (preços em cêntimos) — confirmado no servidor, não confiamos no browser
+const CATALOG = { tshirt: { name: "T-Shirt Road Team", cents: 2780 }, polo: { name: "Baseball Polo Oramas 24", cents: 3340 }, hoodie: { name: "Hoodie Road Team", cents: 4820 } };
+const SIZES = ["S", "M", "L", "XL"];
+const eur = (c) => "€" + (c / 100).toFixed(2).replace(".", ",");
+function cleanItems(arr) {
+  if (!Array.isArray(arr)) return [];
+  return arr.slice(0, 20).map((x) => ({ id: String(x && x.id), size: String(x && x.size), qty: Math.floor(Number(x && x.qty)) }))
+    .filter((x) => CATALOG[x.id] && SIZES.includes(x.size) && x.qty >= 1 && x.qty <= 20)
+    .map((x) => ({ ...x, name: CATALOG[x.id].name, line: x.qty * CATALOG[x.id].cents }));
+}
 const clip = (s, n) => String(s ?? "").slice(0, n);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const isEmail = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s || "");
@@ -73,19 +83,20 @@ module.exports = async (req, res) => {
   const notify = process.env.NOTIFY_EMAIL || "contact@lukaoramas.com";
   const from = process.env.SENDER_EMAIL || "contact@lukaoramas.com";
   const when = new Date().toLocaleString("pt-PT", { timeZone: "Europe/Lisbon" });
-  const item = clip(p.itemName, 80).trim();
-  const get = (re) => (fields.find(([k]) => re.test(k)) || [])[1] || "";
+  const items = p.form === "order" ? cleanItems(p.items) : [];
+  if (p.form === "order" && !items.length) return res.status(400).json({ ok: false, error: "cart" });
+  const total = items.reduce((a, x) => a + x.line, 0);
 
   try {
     // 1. aviso interno com todos os dados
-    const rows = (item ? [["Peça", item]] : []).concat(fields)
-      .map(([k, v]) => `<tr><td style="padding:6px 14px 6px 0;color:#6d7b7a;vertical-align:top">${esc(k)}</td><td style="padding:6px 0;white-space:pre-wrap">${esc(v)}</td></tr>`).join("");
+    const rows = fields.map(([k, v]) => `<tr><td style="padding:6px 14px 6px 0;color:#6d7b7a;vertical-align:top">${esc(k)}</td><td style="padding:6px 0;white-space:pre-wrap">${esc(v)}</td></tr>`).join("");
     await brevo("/smtp/email", {
       sender: { name: "Site Luka Oramas", email: from },
       to: [{ email: notify }],
       replyTo: { email, name: name || email },
-      subject: `${cfg.subj}${name ? " · " + name : ""}`,
+      subject: `${cfg.subj}${items.length ? " · " + eur(total) : ""}${name ? " · " + name : ""}`,
       htmlContent: `<div style="font-family:Arial,sans-serif;font-size:15px;color:#121A1B"><h2 style="margin:0 0 12px;font-weight:400">${esc(cfg.subj)}</h2><table>${rows}</table>`
+        + (items.length ? `<h3 style="margin:18px 0 8px;font-weight:400">Peças pedidas</h3><table style="border-collapse:collapse">${items.map((x) => `<tr><td style="padding:6px 16px 6px 0">${esc(x.name)}</td><td style="padding:6px 16px 6px 0">Tamanho ${esc(x.size)}</td><td style="padding:6px 16px 6px 0">× ${x.qty}</td><td style="padding:6px 0;text-align:right">${eur(x.line)}</td></tr>`).join("")}<tr><td colspan="3" style="padding:10px 16px 0 0;border-top:1px solid #ccc"><b>Subtotal (sem portes)</b></td><td style="padding:10px 0 0;border-top:1px solid #ccc;text-align:right"><b>${eur(total)}</b></td></tr></table>` : "")
         + `<p><b>Lista 22:22:</b> ${p.marketing ? "sim, aceitou" : "não"} · <b>Privacidade/Termos:</b> ${p.legal ? "aceites" : "—"}</p>`
         + `<p style="color:#6d7b7a;font-size:12px">Página: ${esc(p.page)} · Idioma: ${lang.toUpperCase()} · ${esc(when)}</p></div>`,
     }, key);
@@ -104,7 +115,7 @@ module.exports = async (req, res) => {
     // 3. email ao visitante, em HTML, na língua do site
     const mail = cfg.subscribe
       ? welcomeEmail({ name, lang })
-      : replyEmail({ name, lang, form: p.form, item, size: p.form === "order" ? get(/size|talla|tamanho|taglia|taille/i) : "", qty: p.form === "order" ? get(/quant|cantidad/i) : "" });
+      : replyEmail({ name, lang, form: p.form, items: items.map((x) => ({ name: x.name, size: x.size, qty: x.qty, price: eur(x.line) })), total: items.length ? eur(total) : "" });
     await brevo("/smtp/email", {
       sender: { name: "Luka Oramas", email: from },
       to: [{ email, name: name || email }],

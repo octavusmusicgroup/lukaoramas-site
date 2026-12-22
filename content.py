@@ -176,6 +176,24 @@ S.update({
  "later": T("Not now", "Ahora no", "Agora não", "Non ora", "Pas maintenant"),
 })
 
+S.update({
+ "bag": T("Bag", "Bolsa", "Saco", "Borsa", "Panier"),
+ "add_bag": T("Add to bag", "Añadir a la bolsa", "Adicionar ao saco", "Aggiungi alla borsa", "Ajouter au panier"),
+ "added": T("Added", "Añadido", "Adicionado", "Aggiunto", "Ajouté"),
+ "bag_empty": T("Your bag is empty.", "Tu bolsa está vacía.", "O teu saco está vazio.", "La tua borsa è vuota.", "Votre panier est vide."),
+ "bag_shop": T("See the store", "Ver la tienda", "Ver a loja", "Vai allo store", "Voir la boutique"),
+ "remove": T("Remove", "Eliminar", "Remover", "Rimuovi", "Retirer"),
+ "subtotal": T("Subtotal", "Subtotal", "Subtotal", "Subtotale", "Sous-total"),
+ "bag_note": T("Shipping not included. Nothing is charged now: we confirm availability, shipping and payment with you by email.", "Envío no incluido. No se cobra nada ahora: confirmamos contigo disponibilidad, envío y pago por email.", "Portes não incluídos. Não é cobrado nada agora: confirmamos contigo disponibilidade, envio e pagamento por email.", "Spedizione esclusa. Ora non si paga nulla: confermiamo con te disponibilità, spedizione e pagamento via email.", "Livraison non incluse. Rien n’est facturé maintenant : nous confirmons avec vous la disponibilité, l’envoi et le paiement par email."),
+ "your_details": T("Your details", "Tus datos", "Os teus dados", "I tuoi dati", "Vos coordonnées"),
+ "f_street": T("Address", "Dirección", "Morada", "Indirizzo", "Adresse"),
+ "f_zip": T("Postcode", "Código postal", "Código postal", "CAP", "Code postal"),
+ "f_city": T("City", "Ciudad", "Cidade", "Città", "Ville"),
+ "f_country": T("Country", "País", "País", "Paese", "Pays"),
+ "bag_ok_t": T("Request sent.", "Pedido enviado.", "Pedido enviado.", "Richiesta inviata.", "Demande envoyée."),
+ "bag_ok": T("Check your email: you’ll find a copy of your request. We reply within 48 hours.", "Revisa tu email: tienes una copia de tu pedido. Respondemos en 48 horas.", "Vê o teu email: tens lá uma cópia do teu pedido. Respondemos em 48 horas.", "Controlla la tua email: trovi una copia della richiesta. Rispondiamo entro 48 ore.", "Consultez vos emails : vous y trouverez une copie de votre demande. Nous répondons sous 48 heures."),
+})
+
 RELEASES = [
  {"slug": "valeria", "title": "VALÉRIA", "who": "Luka Oramas", "year": "2026", "img": "rel-valeria", "p": "valeria_p",
   "links": [("Spotify", "https://open.spotify.com/track/3gkLtWM65HrpSDmvWC9X1P"), ("YouTube", "https://youtu.be/Pv8SIjFgLe4")]},
@@ -216,11 +234,11 @@ SESSIONS = [
 ]
 
 PRODUCTS = [
- {"id": "tshirt", "name": "T-Shirt Road Team", "price": "€27,80", "img": "mx-tshirt", "sizes": True,
+ {"id": "tshirt", "cents": 2780, "name": "T-Shirt Road Team", "price": "€27,80", "img": "mx-tshirt", "sizes": True,
   "p": T("Wide-cut premium tee in heavyweight cotton, for every day, gigs and the road.", "Camiseta premium de corte ancho en algodón grueso, para el día a día, los conciertos y la carretera.", "T-shirt premium de corte largo em algodão de elevada gramagem, para o dia a dia, os concertos e a estrada.", "T-shirt premium a taglio ampio in cotone pesante, per tutti i giorni, i concerti e la strada.", "T-shirt premium coupe ample en coton épais, pour tous les jours, les concerts et la route.")},
- {"id": "polo", "name": "Baseball Polo Oramas 24", "price": "€33,40", "img": "mx-polo", "sizes": True,
+ {"id": "polo", "cents": 3340, "name": "Baseball Polo Oramas 24", "price": "€33,40", "img": "mx-polo", "sizes": True,
   "p": T("A relaxed baseball shirt in a cotton blend with the Oramas 24 back print.", "Camisa de béisbol relajada en mezcla de algodón con el Oramas 24 en la espalda.", "Camisa de basebol descontraída em mistura de algodão com o Oramas 24 nas costas.", "Camicia da baseball rilassata in misto cotone con Oramas 24 sulla schiena.", "Chemise de baseball décontractée en coton mélangé avec Oramas 24 au dos.")},
- {"id": "hoodie", "name": "Hoodie Road Team", "price": "€48,20", "img": "mx-hoodie", "sizes": True,
+ {"id": "hoodie", "cents": 4820, "name": "Hoodie Road Team", "price": "€48,20", "img": "mx-hoodie", "sizes": True,
   "p": T("Heavyweight premium hoodie for travel and late-night sessions.", "Hoodie premium grueso para viajar y para las sesiones de madrugada.", "Hoodie premium de elevada gramagem para viagens e sessões noite dentro.", "Hoodie premium pesante per i viaggi e le sessioni notturne.", "Hoodie premium épais pour les voyages et les sessions tard dans la nuit.")},
 ]
 
