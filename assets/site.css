@@ -508,3 +508,6 @@ html.js .hero-in>.hero-ctas{animation-delay:1.7s}
 .btn-aqua:hover{background:var(--areia);border-color:var(--areia);color:var(--noite)}
 body.p-list .btn-aqua{background:var(--noite);border-color:var(--noite);color:var(--aqua)}
 body.p-list .btn-aqua:hover{background:var(--noite3);color:var(--areia)}
+.hpic:nth-child(2) img{object-position:50% 28%}
+.strip img{object-position:50% 25%}
+.hero-h .wm{width:min(520px,68vw)}

@@ -193,7 +193,7 @@ def section_head(c, label, h, p="", tag="h2"):
     return f'<div class="shead"><p class="lbl">{label}</p><{tag}>{h}</{tag}>' + (f'<p class="lead">{p}</p>' if p else "") + "</div>"
 
 # ---------------------------------------------------------------- blocos
-HERO = [("ph-homehero", "ph-homehero", "52% 40%"), ("ph-lamp", "ph-lamp", "45% 40%"), ("ph-street", "ph-stage", "50% 30%")]
+HERO = [("ph-homehero", "ph-homehero", "52% 40%"), ("ph-autumn", "ph-autumn", "45% 30%"), ("ph-street", "ph-redstage", "50% 25%")]
 def hero(c):
     pics = "".join(f'<picture class="hpic{" on" if i == 0 else ""}" style="--mpos:{pos}">' + (f'<source media="(max-width:700px)" srcset="{c.a("img/" + m + ".webp")}">' if m != d else "") +
                    f'{img(c, d, "Luka Oramas" if i == 0 else "", lazy=i > 0)}</picture>' for i, (d, m, pos) in enumerate(HERO))
@@ -290,10 +290,10 @@ def page_about(c):
     paras = "".join(f"<p>{c.tr(p)}</p>" for p in S["about_p"])
     facts = "".join(f'<li><b>{c.tr(a)}</b><span>{c.tr(b)}</span></li>' for a, b in S["facts"])
     return (pintro(c, c.t("nav_about"), c.t("about_h"), "", "ph-facade")
-            + f'<section class="about"><div class="w ab-g"><div class="ab-pic">{img(c, "ph-studio-hat", "Luka Oramas", sizes="(max-width:800px) 92vw, 40vw")}</div>'
+            + f'<section class="about"><div class="w ab-g"><div class="ab-pic">{img(c, "ph-brickell", "Luka Oramas", sizes="(max-width:800px) 92vw, 40vw")}</div>'
             f'<div class="ab-t"><p class="sign" lang="es">{SIGN}</p>{paras}<ul class="facts">{facts}</ul>'
             f'<div class="omgbox">{MONO}<p>{c.t("omg_p")}</p><a class="btn btn-s" href="{LINKS["omg"]}" target="_blank" rel="noopener">{c.t("omg_cta")}</a></div></div></div></section>'
-            + f'<section class="strip"><div class="w strip-g">' + "".join(f'<figure>{img(c, p, "Luka Oramas", sizes="(max-width:700px) 46vw, 24vw", small=True)}</figure>' for p in ["ph-stage", "ph-live", "ph-hat", "ph-mic"]) + "</div></section>"
+            + f'<section class="strip"><div class="w strip-g">' + "".join(f'<figure>{img(c, p, "Luka Oramas", sizes="(max-width:700px) 46vw, 24vw", small=True)}</figure>' for p in ["ph-redstage", "ph-goldstage", "ph-richmusic", "ph-sitting"]) + "</div></section>"
             + contact_band(c))
 
 def page_store(c):
@@ -317,7 +317,7 @@ def page_contact(c):
             f'{consent(c)}<div><button class="btn btn-aqua" type="submit">{c.t("f_send")}</button></div></form>')
     return (pintro(c, c.t("nav_contact"), c.t("contact_h"), c.t("contact_p"))
             + f'<section class="contact"><div class="w ct-g">{form}<aside class="ct-side"><h3>Email</h3><p class="sel">{EMAIL}</p><h3>{c.t("follow")}</h3>{social_row("soc soc-col")}'
-            f'<figure>{img(c, "ph-console", "Luka Oramas", sizes="(max-width:800px) 92vw, 30vw", small=True)}</figure></aside></div></section>')
+            f'<figure>{img(c, "ph-phone", "Luka Oramas", sizes="(max-width:800px) 92vw, 30vw", small=True)}</figure></aside></div></section>')
 
 def page_legal(c, key):
     d = LEGAL[key]; body = ""
