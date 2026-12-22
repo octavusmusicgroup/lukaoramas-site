@@ -569,3 +569,12 @@ body:not(.over) .pintro{padding-top:clamp(36px,5vw,64px)}
 .cr p{min-height:3.31em}
 @media (min-width:801px){.ab-pic img{position:absolute;inset:0}}
 @media (max-width:760px){.clock{padding-left:0;border-left:0}}
+/* VALÉRIA: texto alinhado ao topo e à base da capa */
+@media (min-width:801px){
+  .latest-g{align-items:stretch}
+  .latest-t{display:flex;flex-direction:column;justify-content:flex-start;padding-block:0}
+  .latest-t .lbl{margin-top:0;line-height:1}
+  .latest-t .rel-h{margin-top:18px}
+  .latest-t .ctas{margin-top:auto;padding-top:24px}
+  .latest-t .embed{margin-top:18px}
+}
